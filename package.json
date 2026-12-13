@@ -1,0 +1,55 @@
+{
+  "name": "@parkjin/agent-drivers",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Claude Code·Antigravity·로컬 모델을 한 연결 계약으로 띄우고 세션·도구·관문을 잇는 드라이버",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ParkJin0318/agent-drivers.git"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./protocol/*": "./protocol/*.ts",
+    "./testing": "./testing/index.ts",
+    "./coverage": "./coverage/index.ts",
+    "./locales/*": "./locales/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.ts",
+    "agents",
+    "agy",
+    "claude",
+    "connection",
+    "coverage",
+    "gate",
+    "local",
+    "locales",
+    "models",
+    "prompt",
+    "protocol",
+    "run",
+    "session",
+    "support",
+    "testing",
+    "tools",
+    "text-assets.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "census": "bun scripts/census.ts"
+  },
+  "peerDependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}
