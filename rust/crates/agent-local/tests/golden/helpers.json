@@ -1,0 +1,360 @@
+{
+ "tokens": [
+  {
+   "text": "",
+   "tokens": 0
+  },
+  {
+   "text": "a",
+   "tokens": 1
+  },
+  {
+   "text": "abcd",
+   "tokens": 2
+  },
+  {
+   "text": "한글",
+   "tokens": 2
+  },
+  {
+   "text": "한글 abc",
+   "tokens": 4
+  },
+  {
+   "text": "漢字かな",
+   "tokens": 4
+  },
+  {
+   "text": "😀😀",
+   "tokens": 2
+  },
+  {
+   "text": "豈",
+   "tokens": 1
+  },
+  {
+   "text": "ᄀ",
+   "tokens": 1
+  },
+  {
+   "text": "ᇿ",
+   "tokens": 1
+  },
+  {
+   "text": "⺀",
+   "tokens": 1
+  },
+  {
+   "text": "\n\n\n",
+   "tokens": 1
+  },
+  {
+   "text": "가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a가a",
+   "tokens": 43
+  }
+ ],
+ "urls": [
+  {
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "  ",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "http://127.0.0.1:8181",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "http://127.0.0.1:8181/",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "http://127.0.0.1:8181/v1",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "http://127.0.0.1:8181/v1/",
+   "base": "http://127.0.0.1:8181/v1"
+  },
+  {
+   "url": "http://h/v1//",
+   "base": "http://h/v1"
+  },
+  {
+   "url": "localhost:9000",
+   "base": "localhost:9000/v1"
+  },
+  {
+   "url": "https://x.y/api",
+   "base": "https://x.y/api/v1"
+  },
+  {
+   "url": " http://a/v1 ",
+   "base": "http://a/v1"
+  },
+  {
+   "url": "http://a/v2",
+   "base": "http://a/v2"
+  },
+  {
+   "url": "http://a///",
+   "base": "http://a/v1"
+  }
+ ],
+ "models": [
+  {
+   "id": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+   "name": "Fake-7B-Q4"
+  },
+  {
+   "id": "a.gguf",
+   "name": "a"
+  },
+  {
+   "id": "Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf",
+   "name": "Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL"
+  },
+  {
+   "id": "org/name",
+   "name": "name"
+  },
+  {
+   "id": "org/name:Q4_K_M",
+   "name": "name:Q4_K_M"
+  },
+  {
+   "id": "plain",
+   "name": "plain"
+  },
+  {
+   "id": "",
+   "name": ""
+  },
+  {
+   "id": "/",
+   "name": "/"
+  },
+  {
+   "id": "x/",
+   "name": "x/"
+  },
+  {
+   "id": "gemma-3-27b-it-q4_0.gguf",
+   "name": "gemma-3-27b-it-q4_0"
+  },
+  {
+   "id": "GLM-4.5-Air-UD-Q2_K_XL-00001-of-00002.gguf",
+   "name": "GLM-4.5-Air-UD-Q2_K_XL"
+  },
+  {
+   "id": "model.GGUF",
+   "name": "model"
+  },
+  {
+   "id": "llama-3.3-70b-instruct-Q5_K_S",
+   "name": "llama-3.3-70b-instruct-Q5_K_S"
+  },
+  {
+   "id": "C:\\m\\a.gguf",
+   "name": "C:\\m\\a"
+  },
+  {
+   "id": "phi-4-F16.gguf",
+   "name": "phi-4-F16"
+  },
+  {
+   "id": "m-BF16.gguf",
+   "name": "m-BF16"
+  },
+  {
+   "id": "m-IQ3_XXS.gguf",
+   "name": "m-IQ3_XXS"
+  },
+  {
+   "id": "m-Q8_0.gguf",
+   "name": "m-Q8_0"
+  },
+  {
+   "id": "m-MXFP4.gguf",
+   "name": "m-MXFP4"
+  }
+ ],
+ "fronts": [
+  {
+   "text": "본문만",
+   "fields": [],
+   "body": "본문만"
+  },
+  {
+   "text": "---\nname: a\n---\n본문",
+   "fields": [
+    [
+     "name",
+     "a"
+    ]
+   ],
+   "body": "본문"
+  },
+  {
+   "text": "---\nname: \"a b\"\ndescription: 'c'\n---\n\n본문\n",
+   "fields": [
+    [
+     "name",
+     "a b"
+    ],
+    [
+     "description",
+     "c"
+    ]
+   ],
+   "body": "\n본문\n"
+  },
+  {
+   "text": "---\ndescription: >-\n  첫 줄\n  둘째 줄\n\n  셋째\nname: x\n---",
+   "fields": [
+    [
+     "description",
+     "첫 줄 둘째 줄"
+    ],
+    [
+     "name",
+     "x"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "text": "---\ndescription: |\n  첫 줄\n    둘째 줄\nname:x\nkey-2:   값  \n---\n끝",
+   "fields": [
+    [
+     "description",
+     "첫 줄\n둘째 줄"
+    ],
+    [
+     "name",
+     "x"
+    ],
+    [
+     "key-2",
+     "값"
+    ]
+   ],
+   "body": "끝"
+  },
+  {
+   "text": "---\n---\n본문",
+   "fields": [],
+   "body": "---\n---\n본문"
+  },
+  {
+   "text": "---\n\n---\n본문",
+   "fields": [],
+   "body": "본문"
+  },
+  {
+   "text": "---\nname: a\n본문",
+   "fields": [],
+   "body": "---\nname: a\n본문"
+  },
+  {
+   "text": " ---\nname: a\n---\n",
+   "fields": [],
+   "body": " ---\nname: a\n---\n"
+  },
+  {
+   "text": "---\r\nname: a\r\n---\r\n본문",
+   "fields": [],
+   "body": "---\r\nname: a\r\n---\r\n본문"
+  },
+  {
+   "text": "---\n1a: b\n_b: c\na_b: c\na: \"\nb: \"\"\n---\n",
+   "fields": [
+    [
+     "a_b",
+     "c"
+    ],
+    [
+     "a",
+     ""
+    ],
+    [
+     "b",
+     ""
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "text": "---\na: >\n---\nx",
+   "fields": [
+    [
+     "a",
+     ""
+    ]
+   ],
+   "body": "x"
+  },
+  {
+   "text": "---\nname: a\n--- \n---\nq",
+   "fields": [
+    [
+     "name",
+     "a"
+    ]
+   ],
+   "body": " \n---\nq"
+  },
+  {
+   "text": "---\na: 1\na: 2\n---\n",
+   "fields": [
+    [
+     "a",
+     "2"
+    ]
+   ],
+   "body": ""
+  }
+ ],
+ "clips": [
+  {
+   "text": "abcdefghij",
+   "limit": 10,
+   "clipped": "abcdefghij"
+  },
+  {
+   "text": "abcdefghijk",
+   "limit": 10,
+   "clipped": "abcd\n\n… (가운데 1자 생략) …\n\nfghijk"
+  },
+  {
+   "text": "가나다라마바사아자차카타파하",
+   "limit": 5,
+   "clipped": "가나\n\n… (가운데 9자 생략) …\n\n타파하"
+  },
+  {
+   "text": "short",
+   "limit": 100,
+   "clipped": "short"
+  },
+  {
+   "text": "abcdef",
+   "limit": 1,
+   "clipped": "\n\n… (가운데 5자 생략) …\n\nf"
+  },
+  {
+   "text": "abcdef",
+   "limit": 2,
+   "clipped": "\n\n… (가운데 4자 생략) …\n\nef"
+  },
+  {
+   "text": "0123456789012345678901234567890123456789",
+   "limit": 13,
+   "clipped": "01234\n\n… (가운데 27자 생략) …\n\n23456789"
+  }
+ ]
+}

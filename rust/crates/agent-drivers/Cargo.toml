@@ -1,0 +1,31 @@
+[package]
+name = "agent-drivers"
+description = "One interface for driving coding agents"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../../README.md"
+
+[features]
+testing = ["agent-session/testing", "agent-agy/testing"]
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+agent-protocol.workspace = true
+agent-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+httpkit.workspace = true
+agent-claude.workspace = true
+agent-agy.workspace = true
+agent-local.workspace = true
+agent-session.workspace = true
+
+[dev-dependencies]
+agent-drivers = { path = ".", features = ["testing"] }
+tempfile.workspace = true

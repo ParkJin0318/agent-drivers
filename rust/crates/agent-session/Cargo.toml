@@ -1,0 +1,36 @@
+[package]
+name = "agent-drivers-session"
+description = "The one path that connects, wires and claims a session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+testing = ["dep:agent-agy"]
+
+[lib]
+name = "agent_session"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+agent-protocol.workspace = true
+agent-core.workspace = true
+agent-agy = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+httpkit.workspace = true
+uuid.workspace = true
+libc.workspace = true
+percent-encoding.workspace = true
+
+[dev-dependencies]
+agent-session = { package = "agent-drivers-session", path = ".", features = ["testing"] }
+agent-claude = { package = "agent-drivers-claude", path = "../agent-claude" }
+agent-agy = { package = "agent-drivers-agy", path = "../agent-agy" }
+agent-local = { package = "agent-drivers-local", path = "../agent-local" }
+tempfile.workspace = true

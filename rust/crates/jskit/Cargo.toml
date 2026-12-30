@@ -1,0 +1,38 @@
+[package]
+name = "agent-drivers-jskit"
+description = "The JavaScript semantics agent wire formats rely on, and an event loop: numbers, UTF-16 strings, JSON text, time, promises"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+rt = ["dep:tokio", "dep:futures", "dep:libc"]
+
+[lib]
+name = "jskit"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+ryu-js.workspace = true
+icu_collator.workspace = true
+icu_locale_core.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+futures = { workspace = true, optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+fancy-regex.workspace = true
+jiff.workspace = true
+libc = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+fancy-regex = { version = "0.16", default-features = false, features = ["std"] }
+regex-automata = { version = "0.4", default-features = false, features = ["unicode-word-boundary"] }
+regex-syntax = { version = "0.8", default-features = false, features = ["unicode-case", "unicode-gencat", "unicode-perl"] }
+jiff = { workspace = true, features = ["js"] }
+js-sys = "0.3"

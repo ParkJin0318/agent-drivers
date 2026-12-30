@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ParkJin0318/agent-drivers"
+
+[workspace.dependencies]
+jskit = { package = "agent-drivers-jskit", path = "crates/jskit", version = "0.3.0" }
+zodlite = { package = "agent-drivers-zodlite", path = "crates/zodlite", version = "0.3.0" }
+httpkit = { package = "agent-drivers-httpkit", path = "crates/httpkit", version = "0.3.0" }
+agent-protocol = { package = "agent-drivers-protocol", path = "crates/agent-protocol", version = "0.3.0" }
+agent-core = { package = "agent-drivers-core", path = "crates/agent-core", version = "0.3.0" }
+agent-claude = { package = "agent-drivers-claude", path = "crates/agent-claude", version = "0.3.0" }
+agent-agy = { package = "agent-drivers-agy", path = "crates/agent-agy", version = "0.3.0" }
+agent-local = { package = "agent-drivers-local", path = "crates/agent-local", version = "0.3.0" }
+agent-session = { package = "agent-drivers-session", path = "crates/agent-session", version = "0.3.0" }
+
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+fancy-regex = "0.16"
+ryu-js = "1"
+icu_collator = "2.4"
+icu_locale_core = { version = "2.4", default-features = false, features = ["alloc"] }
+unicode-segmentation = "1"
+unicode-normalization = "0.1"
+jiff = "0.2"
+base64 = "0.22"
+futures = "0.3"
+tokio = { version = "1", features = ["rt", "macros", "time", "sync", "net", "process", "io-util", "io-std", "signal", "fs"] }
+hyper = { version = "1", features = ["http1", "client", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+reqwest = { version = "0.13", default-features = false, features = ["stream"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+bytes = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+libc = "0.2"
+tempfile = "3"
+url = "2"
+percent-encoding = "2"
+
+[profile.dev]
+debug = "line-tables-only"
+split-debuginfo = "unpacked"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 1
+
+[profile.release]
+strip = true
+lto = "thin"

@@ -1,0 +1,16 @@
+[package]
+name = "agent-drivers-protocol"
+description = "What an agent session says and is asked, independent of which agent runs it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "agent_protocol"
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true

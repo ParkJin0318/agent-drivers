@@ -1,0 +1,356 @@
+use indexmap::IndexMap;
+
+use super::ledger::{CoverageGroup, CoverageStatus, each, emulated, excluded, hosted, observed, wired};
+
+const CONNECTION: &str = "crates/agent-claude/src/connection.rs";
+const AGENT: &str = "crates/agent-claude/src/agent.rs";
+const MESSAGES: &str = "crates/agent-claude/src/messages.rs";
+const OPTIONS: &str = "crates/agent-claude/src/options.rs";
+const SPEC: &str = "crates/agent-core/src/agent.rs";
+
+fn requests() -> CoverageGroup {
+    CoverageGroup::of([
+        each(
+            &[
+                "can_use_tool",
+                "elicitation",
+                "get_binary_version",
+                "get_context_usage",
+                "get_hooks_listing",
+                "get_settings",
+                "get_task_output",
+                "get_usage",
+                "hook_callback",
+                "initialize",
+                "interrupt",
+                "list_permission_rules",
+                "mcp_reconnect",
+                "mcp_status",
+                "mcp_toggle",
+                "reload_plugins",
+                "reload_skills",
+                "rewind_files",
+                "stop_task",
+                "background_tasks",
+                "rename_session",
+                "reload_output_styles",
+            ],
+            wired(CONNECTION),
+        ),
+        each(&["apply_flag_settings", "set_model", "set_permission_mode"], wired(OPTIONS)),
+        each(&["side_question"], observed(wired(CONNECTION).note("데스크톱 앱 번들에서 읽고 실측했다 — 타입 선언에는 없다"))),
+        each(&["get_status"], observed(wired(CONNECTION).note("터미널의 `/status` 가 쓰는 요청 — 실측"))),
+        each(&["cancel_async_message"], hosted(CoverageStatus::Emulated, "쌓인 글은 에이전트에 보내기 전이라 앱의 큐에서 거둔다 — 두 에이전트가 같은 길이다")),
+        each(&["file_suggestions"], hosted(CoverageStatus::Emulated, "`@` 완성은 앱의 파일 색인이 낸다 — 두 에이전트가 같은 후보를 본다")),
+        each(&["get_session_cost"], emulated(MESSAGES, "세션의 비용은 턴 끝의 `result.total_cost_usd` 로 온다 — 원격 세션의 비용을 묻는 요청이다")),
+        each(&["list_models"], emulated(OPTIONS, "모델 목록은 `initialize` 의 답이 싣는다(`decode_models`) — 원격 일꾼의 목록을 묻는 요청이다")),
+        each(&["mcp_call"], excluded("앱이 모델 턴 없이 MCP 도구를 부를 일이 없다")),
+        each(
+            &["mcp_message"],
+            excluded("프로세스 안의 SDK MCP 서버에 쓰는 선이다 — 앱 도구는 두 에이전트에 같은 HTTP MCP 로 싣는다(`crates/agent-session/src/http_endpoint.rs`)"),
+        ),
+        each(&["mcp_read_resource"], excluded("MCP 리소스를 읽어 보이는 화면이 없다")),
+        each(&["mcp_set_servers"], excluded("세션의 MCP 서버는 띄울 때 싣고(`--mcp-config`) 켜고 끄기는 `mcp_toggle` 이다")),
+        each(&["read_file"], excluded("원격 세션의 파일을 읽어 주는 요청이다 — 같은 기기라 앱이 파일을 바로 읽는다")),
+        each(&["register_repo_root"], excluded("cwd 아래의 폴더만 받는다 — 밖의 폴더를 더하는 `/add-dir` 에는 쓸 수 없다")),
+        each(&["request_user_dialog"], excluded("그릴 수 있는 대화 상자 종류(`supportedDialogKinds`)를 알리지 않아 오지 않는다")),
+        each(&["seed_read_state"], excluded("호스트가 파일을 대신 읽어 준 기록을 심는 요청이다 — 앱은 에이전트 대신 파일을 읽지 않는다")),
+        each(&["set_color"], excluded("터미널의 세션 강조색이다")),
+        each(&["set_has_subscribers"], excluded("출력을 묶어 보내는 기동(`CLAUDE_CODE_STREAM_EVENT_HOLD_MS`)에서만 뜻이 있다 — 그 기동을 쓰지 않는다")),
+        each(&["set_max_thinking_tokens"], excluded("생각의 깊이는 노력도 설정(`apply_flag_settings`)으로 다룬다 — 두 에이전트에 같이 있는 갈래다")),
+        each(&["update_settings"], excluded("앱이 설정 파일을 직접 고친다(두 에이전트가 같은 길 — `AgentPlaces::settings_files`)")),
+    ])
+}
+
+fn messages() -> CoverageGroup {
+    CoverageGroup::of([
+        each(
+            &[
+                "assistant",
+                "auth_status",
+                "prompt_suggestion",
+                "rate_limit_event",
+                "stream_event",
+                "system/api_retry",
+                "system/commands_changed",
+                "system/compact_boundary",
+                "system/informational",
+                "system/init",
+                "system/local_command_output",
+                "system/model_refusal_fallback",
+                "system/permission_denied",
+                "system/status",
+                "system/task_notification",
+                "system/task_progress",
+                "system/task_started",
+                "system/task_updated",
+                "user",
+                "conversation_reset",
+                "system/background_tasks_changed",
+                "system/memory_recall",
+                "system/model_refusal_no_fallback",
+                "system/notification",
+                "system/plugin_install",
+                "system/session_writes_lost",
+            ],
+            wired(MESSAGES),
+        ),
+        each(&["system/session_state_changed"], wired(CONNECTION)),
+        each(&["result/success"], wired(CONNECTION)),
+        each(&["result/error_max_turns"], wired(CONNECTION)),
+        each(&["result/error_max_budget_usd"], wired(CONNECTION)),
+        each(
+            &["result/error_during_execution", "result/error_max_structured_output_retries"],
+            wired(CONNECTION).note("성공이 아닌 끝은 한 길로 실패로 옮긴다(`turn_ended`)").without_token(),
+        ),
+        each(&["system/session_title_changed"], observed(wired(MESSAGES).note("CLI 가 지은 세션 제목 — 실측"))),
+        each(&["system/control_request_progress"], excluded("오래 걸리는 요청(곁가지 질문)의 진행이다 — 답을 기다리고 진행은 그리지 않는다")),
+        each(&["system/elicitation_complete"], excluded("주소로 여는 양식은 사람이 카드에서 답해 닫는다 — 서버가 확인한 때를 따로 그리지 않는다")),
+        each(&["system/files_persisted"], excluded("Files API 에 올리는 런의 것이다 — 앱의 세션은 파일을 올리지 않는다")),
+        each(
+            &["system/hook_started", "system/hook_progress", "system/hook_response"],
+            excluded("훅의 진행은 `--include-hook-events` 를 켜야 온다 — 훅이 낸 안내는 `informational`·`notification` 으로 받는다"),
+        ),
+        each(&["system/mirror_error"], excluded("기록을 바깥 저장소에 비추는 런(`sessionStore`)의 것이다 — 기록의 정본은 CLI 의 파일이다")),
+        each(&["system/thinking_tokens"], excluded("생각은 요약 글로 흐른다(`--thinking-display summarized`) — 토큰 추정은 그리지 않는다")),
+        each(&["system/worker_shutting_down"], excluded("원격 다리(Remote Control)가 내려갈 때의 것이다")),
+        each(&["tool_progress"], excluded("22초 도는 셸과 하위 에이전트에서도 이 선에 오지 않았다(2026-11-25 실측 CLI 2.1.332) — 도는 시간은 화면이 센다")),
+        each(&["tool_use_summary"], excluded("앞선 호출을 한 줄로 접은 요약이다 — 도구 카드는 호출마다 그린다")),
+    ])
+}
+
+fn hooks() -> CoverageGroup {
+    CoverageGroup::of([
+        each(&["PreToolUse"], wired(CONNECTION).note("관문 — `initialize` 의 훅 콜백으로 프로세스 안에서 판정한다")),
+        each(&["PreSkillShellCommand"], wired(CONNECTION).note("관문 — 스킬·명령의 글에 박힌 셸 명령은 도구 호출이 아니라 `PreToolUse` 를 지나지 않는다. 같은 판정을 받고, 묻기로 한 명령도 이 자리에서는 돌지 않는다(2026-11-26 실측, CLI 2.1.332)")),
+        each(&["PostToolUse", "PostToolUseFailure"], emulated("crates/agent-session/src/hooks.rs", "도구 호출이 끝난 갱신에서 알린다(`tool_ended`)")),
+        each(&["UserPromptSubmit", "Stop", "StopFailure"], emulated("crates/agent-session/src/hooks.rs", "턴의 시작과 끝에서 알린다(`turn_started`·`turn_ended`)")),
+        each(&["SessionStart", "SessionEnd"], emulated("crates/agent-session/src/hooks.rs", "세션이 열리고 프로세스가 나간 때에 알린다(`session_started`·`session_ended`)")),
+        each(&["SubagentStart", "SubagentStop"], emulated("crates/agent-session/src/hooks.rs", "하위 에이전트를 띄운 호출의 시작과 끝에서 알린다(`subagent_started`·`subagent_ended`)")),
+        each(&["PreCompact", "PostCompact"], emulated("crates/agent-session/src/hooks.rs", "압축의 갱신에서 알린다(`compaction`)")),
+        each(&["PermissionRequest", "PermissionDenied", "Elicitation", "ElicitationResult"], emulated("crates/agent-session/src/hooks.rs", "사람에게 묻는 요청과 그 답에서 알린다(`asked`·`answered`)")),
+        each(&["TaskCreated", "TaskCompleted"], emulated("crates/agent-session/src/hooks.rs", "백그라운드 작업의 갱신에서 알린다(`background_task`)")),
+        each(&["PreModelSwitch", "PostModelSwitch", "ConfigChange"], emulated("crates/agent-session/src/hooks.rs", "설정의 갱신에서 알린다(`config_changed`)")),
+        each(&["Notification"], emulated("crates/agent-session/src/hooks.rs", "에이전트의 안내에서 알린다(`notice`)")),
+        each(&["Setup", "TeammateIdle", "WorktreeCreate", "WorktreeRemove", "InstructionsLoaded", "CwdChanged", "FileChanged", "DirectoryAdded", "MessageDisplay",
+            "UserPromptExpansion", "PostToolBatch"], excluded("그때가 흐름에 실려 오지 않고 앱이 그 자리에서 할 일도 없다 — 사람의 설정 파일에 적힌 훅은 CLI 가 그대로 돌린다")),
+    ])
+}
+
+fn options() -> CoverageGroup {
+    CoverageGroup::of([
+        each(&["additionalDirectories"], wired(SPEC).token("additional_directories")),
+        each(&["cwd"], wired(SPEC)),
+        each(&["env"], wired(SPEC)),
+        each(&["pathToClaudeCodeExecutable"], wired(SPEC).note("실행 파일은 호스트가 찾아 건넨다").token("executable")),
+        each(&["agent"], wired(AGENT).note("세션의 주 에이전트(`AgentSessionSpec.persona`)").token("--agent")),
+        each(&["agents"], wired(AGENT).note("하위 에이전트 정의(`AgentSessionSpec.subagents`)").token("--agents")),
+        each(&["allowedTools"], wired(AGENT).note("`AgentSessionSpec.tools.allow`").token("--allowedTools")),
+        each(&["disallowedTools"], wired(AGENT).note("`AgentSessionSpec.tools.deny`").token("--disallowedTools")),
+        each(&["tools"], wired(AGENT).note("`AgentSessionSpec.tools.builtin`").token("--tools")),
+        each(&["canUseTool"], wired("crates/agent-core/src/connection.rs").note("`AgentConnectionEvents::permission`").token("fn permission(")),
+        each(&["onElicitation"], wired("crates/agent-core/src/connection.rs").note("`AgentConnectionEvents::elicitation`").token("fn elicitation(")),
+        each(&["hooks"], wired("crates/agent-session/src/hooks.rs").note("관문(`AgentSessionSpec.gate`)과 관찰 훅(`SessionHooks`)").token("SessionHooks")),
+        each(&["enableFileCheckpointing"], wired(AGENT).token("CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING")),
+        each(&["forkSession"], wired(AGENT).token("--fork-session")),
+        each(&["resume"], wired(AGENT).token("--resume")),
+        each(&["sessionId"], wired(AGENT).token("--session-id")),
+        each(&["resumeSessionAt"], wired(AGENT).token("--resume-session-at")),
+        each(&["includePartialMessages"], wired(AGENT).token("--include-partial-messages")),
+        each(&["persistSession"], wired(AGENT).note("설정만 묻는 기동은 기록을 남기지 않는다").token("--no-session-persistence")),
+        each(&["allowDangerouslySkipPermissions"], wired(AGENT).token("--allow-dangerously-skip-permissions")),
+        each(&["permissionPromptToolName"], wired(AGENT).token("--permission-prompt-tool")),
+        each(&["mcpServers"], wired(AGENT).token("--mcp-config")),
+        each(&["plugins"], wired(AGENT).note("팩(`AgentSessionSpec.packs`)").token("--plugin-dir")),
+        each(&["settings"], wired(AGENT).note("플래그 층").token("--settings")),
+        each(&["settingSources"], wired(AGENT).note("`AgentSessionSpec.isolated`").token("--setting-sources")),
+        each(&["strictMcpConfig"], wired(AGENT).note("`AgentSessionSpec.isolated` — 사람의 MCP 서버를 싣지 않는다").token("--strict-mcp-config")),
+        each(&["thinking"], wired(AGENT).token("--thinking")),
+        each(&["systemPrompt"], wired(CONNECTION).note("덧붙이기만 — 프롬프트를 통째로 가는 길은 두 에이전트에 같이 없다").token("appendSystemPrompt")),
+        each(&["perTaskStopAffordance"], wired(CONNECTION)),
+        each(&["promptSuggestions"], wired(CONNECTION)),
+        each(&["forwardSubagentText"], wired(AGENT).note("하위 에이전트의 글과 생각을 띄운 호출 아래로 받는다").token("--forward-subagent-text")),
+        each(&["stderr"], wired("crates/agent-core/src/process.rs").note("stderr 의 끝을 쥐었다가 종료와 함께 낸다").token("stderr")),
+        each(&["spawnClaudeCodeProcess"], wired("crates/agent-core/src/process.rs").note("전송의 seam(`AgentTransport`)").token("AgentTransport")),
+        each(
+            &["abortController"],
+            emulated("crates/agent-session/src/agent_session.rs", "멈춤과 닫기는 세션의 메서드다(`cancel`·`close`), 런의 한도는 `timeout` 이다"),
+        ),
+        each(&["continue"], emulated(SPEC, "가장 최근 세션은 기록에서 찾아(`AgentHistory::latest_in`) 그 id 로 이어 연다")),
+        each(
+            &["effort"],
+            emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다(`AgentSessionStart.preferences`) — 이어 연 세션이 값을 기본으로 되돌려 어차피 다시 실어야 한다(실측)"),
+        ),
+        each(&["model"], emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다 — 위와 같다")),
+        each(&["permissionMode"], emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다 — 위와 같다")),
+        each(
+            &["outputFormat"],
+            emulated("crates/agent-session/src/headless_runner.rs", "결과 제출 도구의 입력 스키마가 구조화 출력을 대신한다 — 두 에이전트가 같은 길이다"),
+        ),
+        each(&["sandbox"], emulated("crates/agent-core/src/extras.rs", "샌드박스는 그 에이전트의 설정 파일로 켜고 끈다(`AgentExtras::set_sandbox_mode`)")),
+        each(&["title"], emulated(CONNECTION, "제목은 세션이 뜬 뒤에 건다(`rename_session`)")),
+        each(&["agentProgressSummaries"], excluded("도는 하위 에이전트의 진행(`task_progress`)은 켜지 않아도 온다(실측) — 요약을 더 짓게 하지 않는다")),
+        each(&["betas"], excluded("API 열쇠로 붙는 런의 베타 머리다 — 앱은 사람의 로그인으로 띄운다")),
+        each(&["debug"], excluded("진단은 stderr 의 끝과 `doctor` 로 본다")),
+        each(&["debugFile"], excluded("진단은 stderr 의 끝과 `doctor` 로 본다")),
+        each(&["executable"], excluded("SDK 가 제 CLI 를 돌릴 런타임을 고르는 칸이다 — 앱은 실행 파일을 바로 띄운다")),
+        each(&["executableArgs"], excluded("SDK 가 제 CLI 를 돌릴 런타임을 고르는 칸이다 — 앱은 실행 파일을 바로 띄운다")),
+        each(&["extraArgs"], excluded("에이전트마다 다른 인자를 부르는 쪽이 지으면 에이전트를 이름으로 가르게 된다 — 필요한 인자는 명세의 칸으로 낸다")),
+        each(&["fallbackModel"], excluded("모델은 사람이 모델 목록에서 고른다 — 폴백은 CLI 의 설정을 따른다")),
+        each(&["includeHookEvents"], excluded("훅의 진행을 그리지 않는다")),
+        each(&["loadTimeoutMs"], excluded("기록을 바깥 저장소에서 읽는 런(`sessionStore`)의 시한이다")),
+        each(&["managedSettings"], excluded("관리자 설정 층은 그 기기의 것을 그대로 쓴다")),
+        each(&["maxBudgetUsd"], excluded("런의 한도는 시간이다(`AgentRunRequest.timeout`) — 금액 한도는 한 에이전트에만 있고 쓰는 자리가 없다")),
+        each(&["maxThinkingTokens"], excluded("생각의 깊이는 노력도 설정으로 다룬다")),
+        each(&["maxTurns"], excluded("런의 한도는 시간이다 — 턴 수 한도를 쓰는 자리가 없다")),
+        each(&["mcpServersDelivery"], excluded("MCP 서버는 실행 인자로 싣는다")),
+        each(&["onUserDialog"], excluded("그릴 수 있는 대화 상자 종류를 알리지 않는다")),
+        each(&["supportedDialogKinds"], excluded("그릴 수 있는 대화 상자 종류를 알리지 않는다")),
+        each(&["permissionPrompts"], excluded("권한은 늘 호스트가 답한다(`--permission-prompt-tool=stdio`)")),
+        each(&["planModeInstructions"], excluded("계획 모드의 지시는 CLI 의 것을 그대로 쓴다")),
+        each(&["pluginDelivery"], excluded("팩은 실행 인자로 싣는다")),
+        each(&["projectConfigRoot"], excluded("프로젝트 설정의 뿌리는 cwd 다")),
+        each(&["resumeDropsTurn"], excluded("이어 열 때 턴을 버리지 않는다 — 되감기는 갈래다(`--resume-session-at`)")),
+        each(&["sessionStore"], excluded("기록의 정본은 CLI 의 파일이다")),
+        each(&["sessionStoreFlush"], excluded("기록의 정본은 CLI 의 파일이다")),
+        each(&["skills"], excluded("스킬은 팩과 사람의 설정이 싣는다")),
+        each(&["taskBudget"], excluded("런의 한도는 시간이다")),
+        each(&["toolAliases"], excluded("도구 이름을 바꿔 부를 일이 없다 — 이름은 드라이버가 중립 갈래로 옮긴다")),
+        each(&["toolConfig"], excluded("도구마다의 설정은 CLI 의 것을 그대로 쓴다")),
+        each(&["verbatimPrompts"], excluded("사람 턴의 글은 그대로 보낸다 — 명령의 펼침은 CLI 가 한다")),
+    ])
+}
+
+fn functions() -> CoverageGroup {
+    CoverageGroup::of([
+        each(
+            &["query"],
+            wired("crates/agent-session/src/agent_session.rs")
+                .note("세션(`AgentSession`)과 한 턴(`crates/agent-session/src/headless_runner.rs`)")
+                .token("AgentSession"),
+        ),
+        each(&["tool"], wired("crates/agent-core/src/tool_server.rs").token("pub fn tool<")),
+        each(&["createSdkMcpServer"], wired("crates/agent-core/src/tool_server.rs").note("앱 도구는 HTTP MCP 로 낸다").token("pub fn create_tool_server")),
+        each(&["listSessions"], wired("crates/agent-claude/src/store.rs").note("`SessionStore.list`").token("fn list(")),
+        each(&["getSessionInfo"], wired("crates/agent-claude/src/store.rs").note("`SessionStore::info`").token("fn info(")),
+        each(&["getSessionMessages"], wired("crates/agent-claude/src/store.rs").note("`SessionStore.read`").token("fn read(")),
+        each(
+            &["getSubagentMessages"],
+            wired("crates/agent-claude/src/transcript.rs").note("이어 연 세션의 하위 에이전트 대화를 곁의 기록에서 읽어 단다").token("subagents"),
+        ),
+        each(&["listSubagents"], wired("crates/agent-claude/src/transcript.rs").note("위와 같다").token("subagents")),
+        each(
+            &["renameSession"],
+            wired("crates/agent-claude/src/store.rs").note("`SessionStore.rename` — 떠 있는 세션은 연결이 건다(`rename_session`)").token("fn rename("),
+        ),
+        each(&["forkSession"], wired(AGENT).note("갈래는 재기동이다").token("--fork-session")),
+        each(&["tagSession"], hosted(CoverageStatus::Emulated, "고정·보관은 앱의 세션 목록이 쥔다 — 두 에이전트가 같은 길이다")),
+        each(&["archiveSession"], hosted(CoverageStatus::Emulated, "보관은 앱의 세션 목록이 쥔다")),
+        each(&["unarchiveSession"], hosted(CoverageStatus::Emulated, "보관은 앱의 세션 목록이 쥔다")),
+        each(
+            &["prewarm"],
+            hosted(CoverageStatus::Emulated, "앱이 예비 세션을 미리 띄워 둔다 — 세워 둔 프로세스를 폴더에 묶는 길은 세션마다의 env 를 줄 수 없다"),
+        ),
+        each(&["startup"], hosted(CoverageStatus::Emulated, "앱이 예비 세션을 미리 띄워 둔다")),
+        each(&["deleteSession"], excluded("앱은 지난 세션을 지우지 않는다 — 보관만 한다")),
+        each(&["importSessionToStore"], excluded("기록의 정본은 CLI 의 파일이다")),
+        each(&["foldSessionSummary"], excluded("기록의 정본은 CLI 의 파일이다")),
+        each(&["resolveSettings"], excluded("설정의 풀이는 CLI 가 한다 — 앱은 세션에 물어 읽는다(`get_settings`)")),
+        each(&["filterEscalatingDefaultMode"], excluded("설정의 풀이는 CLI 가 한다")),
+        each(&["matchDeniedModels"], excluded("설정의 풀이는 CLI 가 한다")),
+    ])
+}
+
+fn flags() -> CoverageGroup {
+    CoverageGroup::of([
+        each(
+            &[
+                "--add-dir",
+                "--allow-dangerously-skip-permissions",
+                "--fork-session",
+                "--include-partial-messages",
+                "--input-format",
+                "--mcp-config",
+                "--no-session-persistence",
+                "--output-format",
+                "--plugin-dir",
+                "--replay-user-messages",
+                "--resume",
+                "--session-id",
+                "--setting-sources",
+                "--settings",
+                "--tools",
+                "--verbose",
+                "--agent",
+                "--agents",
+                "--allowedTools",
+                "--disallowedTools",
+                "--strict-mcp-config",
+                "--forward-subagent-text",
+            ],
+            wired(AGENT),
+        ),
+        each(
+            &["--thinking", "--thinking-display", "--permission-prompt-tool", "--resume-session-at"],
+            observed(wired(AGENT).note("도움말에는 없는 플래그 — SDK 가 쓰는 것을 읽고 실측했다")),
+        ),
+        each(&["--version"], wired("crates/agent-claude/src/extras.rs")),
+        each(&["--allowed-tools"], emulated(AGENT, "`--allowedTools` 의 다른 이름이다")),
+        each(&["--disallowed-tools"], emulated(AGENT, "`--disallowedTools` 의 다른 이름이다")),
+        each(&["--append-system-prompt"], emulated(CONNECTION, "`initialize` 의 `appendSystemPrompt` 로 싣는다")),
+        each(&["--prompt-suggestions"], emulated(CONNECTION, "`initialize` 의 `promptSuggestions` 로 켠다")),
+        each(&["--model"], emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다(`set_model`)")),
+        each(&["--effort"], emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다(`apply_flag_settings`)")),
+        each(&["--permission-mode"], emulated(OPTIONS, "띄운 뒤 설정으로 맞춘다(`set_permission_mode`)")),
+        each(&["--json-schema"], emulated("crates/agent-session/src/headless_runner.rs", "결과 제출 도구의 입력 스키마가 구조화 출력을 대신한다")),
+        each(&["--name"], emulated(CONNECTION, "제목은 세션이 뜬 뒤에 건다(`rename_session`)")),
+        each(&["--continue"], emulated(SPEC, "가장 최근 세션은 기록에서 찾아 그 id 로 이어 연다")),
+        each(&["--worktree"], hosted(CoverageStatus::Emulated, "worktree 는 앱이 만들고 거둔다 — 두 에이전트가 같은 길이다")),
+        each(&["--dangerously-skip-permissions"], excluded("건너뛰기를 고를 수 있게만 둔다(`--allow-dangerously-skip-permissions`) — 고르는 것은 사람이다")),
+        each(&["--system-prompt"], excluded("프롬프트를 통째로 가는 길은 두 에이전트에 같이 없다 — 덧붙이기만 쓴다")),
+        each(&["--fallback-model"], excluded("모델은 사람이 모델 목록에서 고른다")),
+        each(&["--max-budget-usd"], excluded("런의 한도는 시간이다")),
+        each(&["--betas"], excluded("API 열쇠로 붙는 런의 것이다")),
+        each(&["--bare"], excluded("설정만 묻는 기동은 필요한 것만 빼고 띄운다(`AgentSessionSpec.bare`) — 이 플래그는 로그인까지 건너뛴다")),
+        each(&["--restricted"], excluded("도구를 빼는 길은 `--tools` 다")),
+        each(&["--safe-mode"], excluded("사람의 설정을 읽지 않는 길은 `--setting-sources` 다")),
+        each(&["--disable-slash-commands"], excluded("명령은 CLI 가 낸 대로 보인다")),
+        each(&["--include-hook-events"], excluded("훅의 진행을 그리지 않는다")),
+        each(&["--permission-prompts"], excluded("권한은 늘 호스트가 답한다")),
+        each(&["--system-prompt-snapshot"], excluded("프롬프트 사본은 CLI 의 기본을 따른다")),
+        each(&["--exclude-dynamic-system-prompt-sections"], excluded("프롬프트의 짜임은 CLI 의 것을 그대로 쓴다")),
+        each(&["--autocompact"], excluded("압축의 문턱은 사람의 설정을 따른다")),
+        each(&["--plugin-url"], excluded("팩은 이 기기의 폴더로 싣는다")),
+        each(&["--file"], excluded("Files API 에 올린 파일을 받는 런의 것이다")),
+        each(&["--debug"], excluded("진단은 stderr 의 끝과 `doctor` 로 본다")),
+        each(&["--debug-file"], excluded("진단은 stderr 의 끝과 `doctor` 로 본다")),
+        each(&["--help"], excluded("도움말이다")),
+        each(
+            &["--print", "--brief", "--ax-screen-reader", "--tmux", "--ide", "--chrome", "--no-chrome", "--desktop"],
+            excluded("터미널 화면과 그 곁의 기능이다 — 앱은 stream-json 으로 띄운다"),
+        ),
+        each(
+            &["--background", "--bg", "--cloud", "--environment", "--teleport", "--remote-control", "--remote-control-session-name-prefix", "--from-pr"],
+            excluded("클라우드·원격·백그라운드 세션이다 — 옮기지 않은 것"),
+        ),
+    ])
+}
+
+pub fn claude_coverage() -> IndexMap<&'static str, CoverageGroup> {
+    IndexMap::from([
+        ("requests", requests()),
+        ("messages", messages()),
+        ("hooks", hooks()),
+        ("options", options()),
+        ("functions", functions()),
+        ("flags", flags()),
+    ])
+}
+
+pub fn claude_token(group: &str, item: &str) -> String {
+    match group {
+        "messages" => format!("\"{}\"", item.rsplit('/').next().unwrap_or(item)),
+        "requests" => format!("\"{item}\""),
+        _ => item.to_owned(),
+    }
+}

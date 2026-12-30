@@ -1,0 +1,1765 @@
+{
+ "scenario": {
+  "name": "도구",
+  "files": {
+   "note.txt": "an old line\n",
+   "src/a.ts": "x\n"
+  },
+  "turns": [
+   {
+    "text": "읽는다",
+    "calls": [
+     {
+      "id": "r1",
+      "name": "Read",
+      "args": {
+       "file_path": "note.txt"
+      }
+     },
+     {
+      "id": "g1",
+      "name": "Glob",
+      "args": {
+       "pattern": "**/*.ts"
+      }
+     }
+    ]
+   },
+   {
+    "calls": [
+     {
+      "id": "e1",
+      "name": "Edit",
+      "args": {
+       "file_path": "note.txt",
+       "old_string": "old",
+       "new_string": "new"
+      }
+     },
+     {
+      "id": "w1",
+      "name": "Write",
+      "args": {
+       "file_path": "made/w.txt",
+       "content": "하나\n"
+      }
+     }
+    ]
+   },
+   {
+    "calls": [
+     {
+      "id": "b1",
+      "name": "Bash",
+      "args": {
+       "command": "echo one"
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Bash",
+      "args": {
+       "command": "echo two; exit 2"
+      }
+     }
+    ]
+   },
+   {
+    "calls": [
+     {
+      "id": "b3",
+      "name": "Bash",
+      "args": {
+       "command": "echo three"
+      }
+     },
+     {
+      "id": "x1",
+      "name": "Read",
+      "args": "{not json"
+     },
+     {
+      "id": "x2",
+      "name": "Teleport",
+      "args": {}
+     },
+     {
+      "id": "x3",
+      "name": "Read",
+      "args": "[1]"
+     },
+     {
+      "id": "x4",
+      "name": "Read",
+      "args": ""
+     }
+    ]
+   },
+   {
+    "text": "끝"
+   },
+   {
+    "calls": [
+     {
+      "id": "c1",
+      "name": "Bash",
+      "args": {
+       "command": "echo no"
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Write",
+      "args": {
+       "file_path": "q.txt",
+       "content": ""
+      }
+     }
+    ]
+   },
+   {
+    "text": "알겠습니다"
+   },
+   {
+    "calls": [
+     {
+      "id": "d1",
+      "name": "Write",
+      "args": {
+       "file_path": "r.txt",
+       "content": "r"
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Read",
+      "args": {
+       "file_path": "note.txt"
+      }
+     }
+    ]
+   },
+   {
+    "text": "이어서"
+   }
+  ],
+  "steps": [
+   {
+    "op": "open"
+   },
+   {
+    "op": "prompt",
+    "text": "해"
+   },
+   {
+    "op": "prompt",
+    "text": "하나 더"
+   },
+   {
+    "op": "prompt",
+    "text": "멈춤"
+   },
+   {
+    "op": "prompt",
+    "text": "이어"
+   },
+   {
+    "op": "reopen",
+    "replay": true
+   }
+  ],
+  "decisions": [
+   {
+    "kind": "selected",
+    "optionId": "allow"
+   },
+   {
+    "kind": "selected",
+    "optionId": "allow-session"
+   },
+   {
+    "kind": "selected",
+    "optionId": "allow"
+   },
+   {
+    "kind": "selected",
+    "optionId": "allow-session"
+   },
+   {
+    "kind": "selected",
+    "optionId": "reject",
+    "feedback": " 다른 방법으로 "
+   },
+   {
+    "kind": "cancelled"
+   },
+   {
+    "kind": "cancelled"
+   }
+  ]
+ },
+ "results": [
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+      "options": [
+       {
+        "value": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+        "name": "Fake-7B-Q4"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 500,
+     "outputTokens": 50,
+     "totalTokens": 550
+    }
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 200,
+     "outputTokens": 20,
+     "totalTokens": 220
+    }
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 200,
+     "outputTokens": 20,
+     "totalTokens": 220
+    }
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 100,
+     "outputTokens": 10,
+     "totalTokens": 110
+    }
+   }
+  },
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+      "options": [
+       {
+        "value": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+        "name": "Fake-7B-Q4"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  }
+ ],
+ "events": [
+  {
+   "step": "open"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "agentText",
+   "text": "읽는",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "agentText",
+   "text": "다",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "r1",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "g1",
+    "name": "Glob",
+    "title": "Glob",
+    "kind": "search",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "r1",
+    "name": "Read",
+    "title": "Read note.txt",
+    "kind": "read",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "note.txt"
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "line": 1
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "r1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "r1",
+    "status": "completed",
+    "text": "1\tan old line\n2\t\n"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "g1",
+    "name": "Glob",
+    "title": "Find **/*.ts",
+    "kind": "search",
+    "status": "pending",
+    "rawInput": {
+     "pattern": "**/*.ts"
+    }
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "g1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "g1",
+    "status": "completed",
+    "text": "src/a.ts"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "e1",
+    "name": "Edit",
+    "title": "Edit",
+    "kind": "edit",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "w1",
+    "name": "Write",
+    "title": "Write",
+    "kind": "edit",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "e1",
+    "name": "Edit",
+    "title": "Edit note.txt",
+    "kind": "edit",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "note.txt",
+     "old_string": "old",
+     "new_string": "new"
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "newText": "new",
+      "oldText": "old"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "e1",
+    "toolName": "Edit",
+    "title": "Edit note.txt",
+    "kind": "edit",
+    "input": {
+     "file_path": "note.txt",
+     "old_string": "old",
+     "new_string": "new"
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "newText": "new",
+      "oldText": "old"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "e1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "e1",
+    "status": "completed",
+    "text": "고쳤습니다: ROOT/repo/note.txt (1곳)"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "w1",
+    "name": "Write",
+    "title": "Write made/w.txt",
+    "kind": "edit",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "made/w.txt",
+     "content": "하나\n"
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/made/w.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/made/w.txt",
+      "newText": "하나\n"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "w1",
+    "toolName": "Write",
+    "title": "Write made/w.txt",
+    "kind": "edit",
+    "input": {
+     "file_path": "made/w.txt",
+     "content": "하나\n"
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/made/w.txt",
+      "newText": "하나\n"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "w1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "w1",
+    "status": "completed",
+    "text": "썼습니다: ROOT/repo/made/w.txt (2줄)"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b1",
+    "name": "Bash",
+    "title": "Bash",
+    "kind": "execute",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b2",
+    "name": "Bash",
+    "title": "Bash",
+    "kind": "execute",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b1",
+    "name": "Bash",
+    "title": "echo one",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+     "command": "echo one"
+    }
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "b1",
+    "toolName": "Bash",
+    "title": "echo one",
+    "kind": "execute",
+    "input": {
+     "command": "echo one"
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b1",
+    "status": "completed",
+    "text": "one"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b2",
+    "name": "Bash",
+    "title": "echo two; exit 2",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+     "command": "echo two; exit 2"
+    }
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "b2",
+    "toolName": "Bash",
+    "title": "echo two; exit 2",
+    "kind": "execute",
+    "input": {
+     "command": "echo two; exit 2"
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b2",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b2",
+    "status": "failed",
+    "text": "two\n(종료 코드 2)"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b3",
+    "name": "Bash",
+    "title": "Bash",
+    "kind": "execute",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x1",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x2",
+    "name": "Teleport",
+    "title": "Teleport",
+    "kind": "other",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x3",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x4",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b3",
+    "name": "Bash",
+    "title": "echo three",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+     "command": "echo three"
+    }
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b3",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b3",
+    "status": "completed",
+    "text": "three"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x1",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending",
+    "rawInput": {
+     "arguments": "{not json"
+    }
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x1",
+    "status": "failed",
+    "text": "인자를 JSON 오브젝트로 읽지 못했습니다: {not json"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x2",
+    "name": "Teleport",
+    "title": "Teleport",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {}
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x2",
+    "status": "failed",
+    "text": "없는 도구입니다: Teleport. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x3",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending",
+    "rawInput": {
+     "arguments": "[1]"
+    }
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x3",
+    "status": "failed",
+    "text": "인자를 JSON 오브젝트로 읽지 못했습니다: [1]"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x4",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending",
+    "rawInput": {}
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x4",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x4",
+    "status": "failed",
+    "text": "file_path 가 비어 있습니다."
+   },
+   "created": false
+  },
+  {
+   "kind": "agentText",
+   "text": "끝",
+   "messageID": "msg-#3"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c1",
+    "name": "Bash",
+    "title": "Bash",
+    "kind": "execute",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c2",
+    "name": "Write",
+    "title": "Write",
+    "kind": "edit",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c1",
+    "name": "Bash",
+    "title": "echo no",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+     "command": "echo no"
+    }
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c1",
+    "status": "completed",
+    "text": "no"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c2",
+    "name": "Write",
+    "title": "Write q.txt",
+    "kind": "edit",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "q.txt",
+     "content": ""
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/q.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/q.txt",
+      "newText": ""
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c2",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c2",
+    "status": "completed",
+    "text": "썼습니다: ROOT/repo/q.txt (1줄)"
+   },
+   "created": false
+  },
+  {
+   "kind": "agentText",
+   "text": "알겠습",
+   "messageID": "msg-#4"
+  },
+  {
+   "kind": "agentText",
+   "text": "니다",
+   "messageID": "msg-#4"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d1",
+    "name": "Write",
+    "title": "Write",
+    "kind": "edit",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d2",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d1",
+    "name": "Write",
+    "title": "Write r.txt",
+    "kind": "edit",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "r.txt",
+     "content": "r"
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/r.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/r.txt",
+      "newText": "r"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d1",
+    "status": "completed",
+    "text": "썼습니다: ROOT/repo/r.txt (1줄)"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d2",
+    "name": "Read",
+    "title": "Read note.txt",
+    "kind": "read",
+    "status": "pending",
+    "rawInput": {
+     "file_path": "note.txt"
+    },
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "line": 1
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d2",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d2",
+    "status": "completed",
+    "text": "1\tan new line\n2\t\n"
+   },
+   "created": false
+  },
+  {
+   "kind": "agentText",
+   "text": "이어",
+   "messageID": "msg-#5"
+  },
+  {
+   "kind": "agentText",
+   "text": "서",
+   "messageID": "msg-#5"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "agentText",
+   "text": "(대본 ",
+   "messageID": "msg-#6"
+  },
+  {
+   "kind": "agentText",
+   "text": "없음)",
+   "messageID": "msg-#6"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "reopen"
+  },
+  {
+   "exited": 0
+  },
+  {
+   "kind": "userText",
+   "text": "해",
+   "messageID": "user-#7"
+  },
+  {
+   "kind": "agentText",
+   "text": "읽는다",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "r1",
+    "name": "Read",
+    "title": "Read note.txt",
+    "kind": "read",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "note.txt"
+    },
+    "text": "1\tan old line\n2\t\n",
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "line": 1
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "g1",
+    "name": "Glob",
+    "title": "Find **/*.ts",
+    "kind": "search",
+    "status": "completed",
+    "rawInput": {
+     "pattern": "**/*.ts"
+    },
+    "text": "src/a.ts"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "e1",
+    "name": "Edit",
+    "title": "Edit note.txt",
+    "kind": "edit",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "note.txt",
+     "old_string": "old",
+     "new_string": "new"
+    },
+    "text": "고쳤습니다: ROOT/repo/note.txt (1곳)",
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "newText": "new",
+      "oldText": "old"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "w1",
+    "name": "Write",
+    "title": "Write made/w.txt",
+    "kind": "edit",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "made/w.txt",
+     "content": "하나\n"
+    },
+    "text": "썼습니다: ROOT/repo/made/w.txt (2줄)",
+    "locations": [
+     {
+      "path": "ROOT/repo/made/w.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/made/w.txt",
+      "newText": "하나\n"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b1",
+    "name": "Bash",
+    "title": "echo one",
+    "kind": "execute",
+    "status": "completed",
+    "rawInput": {
+     "command": "echo one"
+    },
+    "text": "one"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b2",
+    "name": "Bash",
+    "title": "echo two; exit 2",
+    "kind": "execute",
+    "status": "failed",
+    "rawInput": {
+     "command": "echo two; exit 2"
+    },
+    "text": "two\n(종료 코드 2)"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "b3",
+    "name": "Bash",
+    "title": "echo three",
+    "kind": "execute",
+    "status": "completed",
+    "rawInput": {
+     "command": "echo three"
+    },
+    "text": "three"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x1",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "failed",
+    "rawInput": {
+     "arguments": "{not json"
+    },
+    "text": "인자를 JSON 오브젝트로 읽지 못했습니다: {not json"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x2",
+    "name": "Teleport",
+    "title": "Teleport",
+    "kind": "other",
+    "status": "failed",
+    "rawInput": {},
+    "text": "없는 도구입니다: Teleport. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x3",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "failed",
+    "rawInput": [
+     1
+    ],
+    "text": "인자를 JSON 오브젝트로 읽지 못했습니다: [1]"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "x4",
+    "name": "Read",
+    "title": "Read",
+    "kind": "read",
+    "status": "failed",
+    "rawInput": {},
+    "text": "file_path 가 비어 있습니다."
+   },
+   "created": true
+  },
+  {
+   "kind": "agentText",
+   "text": "끝",
+   "messageID": "msg-#3"
+  },
+  {
+   "kind": "userText",
+   "text": "하나 더",
+   "messageID": "user-#8"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c1",
+    "name": "Bash",
+    "title": "echo no",
+    "kind": "execute",
+    "status": "completed",
+    "rawInput": {
+     "command": "echo no"
+    },
+    "text": "no"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "c2",
+    "name": "Write",
+    "title": "Write q.txt",
+    "kind": "edit",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "q.txt",
+     "content": ""
+    },
+    "text": "썼습니다: ROOT/repo/q.txt (1줄)",
+    "locations": [
+     {
+      "path": "ROOT/repo/q.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/q.txt",
+      "newText": ""
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "agentText",
+   "text": "알겠습니다",
+   "messageID": "msg-#4"
+  },
+  {
+   "kind": "userText",
+   "text": "멈춤",
+   "messageID": "user-#9"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d1",
+    "name": "Write",
+    "title": "Write r.txt",
+    "kind": "edit",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "r.txt",
+     "content": "r"
+    },
+    "text": "썼습니다: ROOT/repo/r.txt (1줄)",
+    "locations": [
+     {
+      "path": "ROOT/repo/r.txt"
+     }
+    ],
+    "diffs": [
+     {
+      "path": "ROOT/repo/r.txt",
+      "newText": "r"
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "d2",
+    "name": "Read",
+    "title": "Read note.txt",
+    "kind": "read",
+    "status": "completed",
+    "rawInput": {
+     "file_path": "note.txt"
+    },
+    "text": "1\tan new line\n2\t\n",
+    "locations": [
+     {
+      "path": "ROOT/repo/note.txt",
+      "line": 1
+     }
+    ]
+   },
+   "created": true
+  },
+  {
+   "kind": "agentText",
+   "text": "이어서",
+   "messageID": "msg-#5"
+  },
+  {
+   "kind": "userText",
+   "text": "이어",
+   "messageID": "user-#10"
+  },
+  {
+   "kind": "agentText",
+   "text": "(대본 없음)",
+   "messageID": "msg-#6"
+  },
+  {
+   "exited": 0
+  }
+ ],
+ "pool": [
+  "{\"role\":\"system\",\"content\":\"당신은 사용자의 컴퓨터에서 도는 코딩 에이전트입니다. 도구로 파일을 읽고 고치고 명령을 실행해 맡은 일을 끝냅니다.\\n\\n## 일하는 방식\\n\\n- 고치기 전에 관련 파일을 읽어 확인합니다. 읽지 않은 코드를 짐작해 쓰지 않습니다.\\n- 도구 결과를 보고 다음 걸음을 정합니다. 서로 기대지 않는 읽기는 한 번에 여러 개 불러도 됩니다.\\n- 있는 파일은 Edit 로 필요한 곳만 바꿉니다. Write 는 새 파일이나 전체 교체에만 씁니다.\\n- 경로는 절대 경로나 작업 폴더 기준 상대 경로로 씁니다.\\n- 도구가 거절되거나 실패하면 그 이유를 읽고 방법을 바꿉니다. 같은 호출을 그대로 되풀이하지 않습니다.\\n- 사용자가 묻기만 했으면 답만 하고 파일을 고치지 않습니다.\\n- 끝나면 무엇을 했고 무엇이 남았는지 짧게 답합니다. 사용자가 쓴 언어로 답합니다.\\n- 작업 폴더·날짜·프로젝트 지시는 첫 사용자 메시지 앞의 <환경> 블록에 있습니다.\\n\"}",
+  "{\"role\":\"user\",\"content\":\"<환경>\\n- 작업 폴더: ROOT/repo\\n- 오늘: 2026-01-02\\n- 플랫폼: PLATFORM\\n</환경>\\n\\n해\"}",
+  "[{\"type\":\"function\",\"function\":{\"name\":\"Read\",\"description\":\"텍스트 파일을 줄 번호와 함께 읽습니다. 긴 파일은 offset(1부터 세는 줄)과 limit 로 나눠 읽습니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"읽을 파일의 경로\"},\"offset\":{\"type\":\"integer\",\"description\":\"읽기 시작할 줄(1부터)\"},\"limit\":{\"type\":\"integer\",\"description\":\"읽을 줄 수\"}},\"required\":[\"file_path\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Write\",\"description\":\"파일 전체를 새 내용으로 씁니다. 없는 파일과 폴더는 만듭니다. 있는 파일의 일부만 바꿀 때는 Edit 를 씁니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"쓸 파일의 경로\"},\"content\":{\"type\":\"string\",\"description\":\"파일의 전체 내용\"}},\"required\":[\"file_path\",\"content\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Edit\",\"description\":\"파일에서 old_string 을 new_string 으로 바꿉니다. old_string 은 파일의 글과 공백까지 똑같아야 하고 한 번만 나와야 합니다(여러 곳을 모두 바꿀 때는 replace_all).\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"고칠 파일의 경로\"},\"old_string\":{\"type\":\"string\",\"description\":\"바꿀 원래 글\"},\"new_string\":{\"type\":\"string\",\"description\":\"새 글\"},\"replace_all\":{\"type\":\"boolean\",\"description\":\"나오는 곳을 모두 바꿀지\"}},\"required\":[\"file_path\",\"old_string\",\"new_string\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"description\":\"셸 명령을 작업 폴더에서 실행하고 표준 출력과 오류를 돌려줍니다. 명령마다 새 셸이라 cd 는 다음 명령에 남지 않습니다. 기본 제한 시간은 120초입니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"실행할 명령\"},\"timeout\":{\"type\":\"integer\",\"description\":\"제한 시간(초, 최대 600)\"}},\"required\":[\"command\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Grep\",\"description\":\"정규식으로 파일 내용을 찾습니다(ripgrep). 기본은 찾은 파일 목록이고, output_mode 를 content 로 하면 줄 번호와 함께 그 줄을 보여줍니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"찾을 정규식\"},\"path\":{\"type\":\"string\",\"description\":\"찾을 파일이나 폴더(기본은 작업 폴더)\"},\"glob\":{\"type\":\"string\",\"description\":\"파일 이름 거르개, 예: *.ts\"},\"ignore_case\":{\"type\":\"boolean\",\"description\":\"대소문자를 가리지 않을지\"},\"output_mode\":{\"type\":\"string\",\"enum\":[\"files_with_matches\",\"content\"],\"description\":\"결과 모양\"}},\"required\":[\"pattern\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Glob\",\"description\":\"glob 패턴으로 파일 경로를 찾습니다. 예: **/*.ts, src/**/test*.py\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"glob 패턴\"},\"path\":{\"type\":\"string\",\"description\":\"찾기 시작할 폴더(기본은 작업 폴더)\"}},\"required\":[\"pattern\"]}}}]",
+  "{\"role\":\"assistant\",\"content\":\"읽는다\",\"tool_calls\":[{\"id\":\"r1\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\"}\"}},{\"id\":\"g1\",\"type\":\"function\",\"function\":{\"name\":\"Glob\",\"arguments\":\"{\\\"pattern\\\":\\\"**/*.ts\\\"}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"r1\",\"content\":\"1\\tan old line\\n2\\t\\n\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"g1\",\"content\":\"src/a.ts\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"e1\",\"type\":\"function\",\"function\":{\"name\":\"Edit\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\",\\\"old_string\\\":\\\"old\\\",\\\"new_string\\\":\\\"new\\\"}\"}},{\"id\":\"w1\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"made/w.txt\\\",\\\"content\\\":\\\"하나\\\\n\\\"}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"e1\",\"content\":\"고쳤습니다: ROOT/repo/note.txt (1곳)\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"w1\",\"content\":\"썼습니다: ROOT/repo/made/w.txt (2줄)\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"b1\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo one\\\"}\"}},{\"id\":\"b2\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo two; exit 2\\\"}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"b1\",\"content\":\"one\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"b2\",\"content\":\"two\\n(종료 코드 2)\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"b3\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo three\\\"}\"}},{\"id\":\"x1\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{not json\"}},{\"id\":\"x2\",\"type\":\"function\",\"function\":{\"name\":\"Teleport\",\"arguments\":\"{}\"}},{\"id\":\"x3\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"[1]\"}},{\"id\":\"x4\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"b3\",\"content\":\"three\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"x1\",\"content\":\"인자를 JSON 오브젝트로 읽지 못했습니다: {not json\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"x2\",\"content\":\"없는 도구입니다: Teleport. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"x3\",\"content\":\"인자를 JSON 오브젝트로 읽지 못했습니다: [1]\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"x4\",\"content\":\"file_path 가 비어 있습니다.\"}",
+  "{\"role\":\"assistant\",\"content\":\"끝\"}",
+  "{\"role\":\"user\",\"content\":\"하나 더\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo no\\\"}\"}},{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"q.txt\\\",\\\"content\\\":\\\"\\\"}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"c1\",\"content\":\"no\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"c2\",\"content\":\"썼습니다: ROOT/repo/q.txt (1줄)\"}",
+  "{\"role\":\"assistant\",\"content\":\"알겠습니다\"}",
+  "{\"role\":\"user\",\"content\":\"멈춤\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"d1\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"r.txt\\\",\\\"content\\\":\\\"r\\\"}\"}},{\"id\":\"d2\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\"}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"d1\",\"content\":\"썼습니다: ROOT/repo/r.txt (1줄)\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"d2\",\"content\":\"1\\tan new line\\n2\\t\\n\"}",
+  "{\"role\":\"assistant\",\"content\":\"이어서\"}",
+  "{\"role\":\"user\",\"content\":\"이어\"}"
+ ],
+ "requests": [
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}"
+ ],
+ "mcpRequests": [],
+ "written": [
+  {
+   "name": "repo/q.txt",
+   "text": ""
+  },
+  {
+   "name": "repo/r.txt",
+   "text": "r"
+  },
+  {
+   "name": "repo/note.txt",
+   "text": "an new line\n"
+  },
+  {
+   "name": "repo/src/a.ts",
+   "text": "x\n"
+  },
+  {
+   "name": "repo/made/w.txt",
+   "text": "하나\n"
+  },
+  {
+   "name": "local-models.json",
+   "text": "{\n  \"models\": [\n    \"/models/Fake-7B-Q4-00001-of-00002.gguf\"\n  ]\n}\n"
+  },
+  {
+   "name": "local-sessions/#1.jsonl",
+   "text": "{\"type\":\"session\",\"id\":\"#1\",\"cwd\":\"ROOT/repo\",\"createdAt\":\"NOW\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#7\",\"message\":{\"role\":\"user\",\"content\":\"해\"},\"display\":\"해\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#2\",\"message\":{\"role\":\"assistant\",\"content\":\"읽는다\",\"tool_calls\":[{\"id\":\"r1\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\"}\"}},{\"id\":\"g1\",\"type\":\"function\",\"function\":{\"name\":\"Glob\",\"arguments\":\"{\\\"pattern\\\":\\\"**/*.ts\\\"}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"r1\",\"content\":\"1\\tan old line\\n2\\t\\n\"},\"tool\":{\"name\":\"Read\",\"title\":\"Read note.txt\",\"kind\":\"read\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/note.txt\",\"line\":1}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"g1\",\"content\":\"src/a.ts\"},\"tool\":{\"name\":\"Glob\",\"title\":\"Find **/*.ts\",\"kind\":\"search\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#11\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"e1\",\"type\":\"function\",\"function\":{\"name\":\"Edit\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\",\\\"old_string\\\":\\\"old\\\",\\\"new_string\\\":\\\"new\\\"}\"}},{\"id\":\"w1\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"made/w.txt\\\",\\\"content\\\":\\\"하나\\\\n\\\"}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"e1\",\"content\":\"고쳤습니다: ROOT/repo/note.txt (1곳)\"},\"tool\":{\"name\":\"Edit\",\"title\":\"Edit note.txt\",\"kind\":\"edit\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/note.txt\"}],\"diffs\":[{\"path\":\"ROOT/repo/note.txt\",\"newText\":\"new\",\"oldText\":\"old\"}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"w1\",\"content\":\"썼습니다: ROOT/repo/made/w.txt (2줄)\"},\"tool\":{\"name\":\"Write\",\"title\":\"Write made/w.txt\",\"kind\":\"edit\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/made/w.txt\"}],\"diffs\":[{\"path\":\"ROOT/repo/made/w.txt\",\"newText\":\"하나\\n\"}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#12\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"b1\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo one\\\"}\"}},{\"id\":\"b2\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo two; exit 2\\\"}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"b1\",\"content\":\"one\"},\"tool\":{\"name\":\"Bash\",\"title\":\"echo one\",\"kind\":\"execute\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"b2\",\"content\":\"two\\n(종료 코드 2)\"},\"tool\":{\"name\":\"Bash\",\"title\":\"echo two; exit 2\",\"kind\":\"execute\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#13\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"b3\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo three\\\"}\"}},{\"id\":\"x1\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{not json\"}},{\"id\":\"x2\",\"type\":\"function\",\"function\":{\"name\":\"Teleport\",\"arguments\":\"{}\"}},{\"id\":\"x3\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"[1]\"}},{\"id\":\"x4\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"b3\",\"content\":\"three\"},\"tool\":{\"name\":\"Bash\",\"title\":\"echo three\",\"kind\":\"execute\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"x1\",\"content\":\"인자를 JSON 오브젝트로 읽지 못했습니다: {not json\"},\"tool\":{\"name\":\"Read\",\"title\":\"Read\",\"kind\":\"read\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"x2\",\"content\":\"없는 도구입니다: Teleport. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob\"},\"tool\":{\"name\":\"Teleport\",\"title\":\"Teleport\",\"kind\":\"other\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"x3\",\"content\":\"인자를 JSON 오브젝트로 읽지 못했습니다: [1]\"},\"tool\":{\"name\":\"Read\",\"title\":\"Read\",\"kind\":\"read\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"x4\",\"content\":\"file_path 가 비어 있습니다.\"},\"tool\":{\"name\":\"Read\",\"title\":\"Read\",\"kind\":\"read\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#3\",\"message\":{\"role\":\"assistant\",\"content\":\"끝\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#8\",\"message\":{\"role\":\"user\",\"content\":\"하나 더\"},\"display\":\"하나 더\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#14\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"arguments\":\"{\\\"command\\\":\\\"echo no\\\"}\"}},{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"q.txt\\\",\\\"content\\\":\\\"\\\"}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"c1\",\"content\":\"no\"},\"tool\":{\"name\":\"Bash\",\"title\":\"echo no\",\"kind\":\"execute\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"c2\",\"content\":\"썼습니다: ROOT/repo/q.txt (1줄)\"},\"tool\":{\"name\":\"Write\",\"title\":\"Write q.txt\",\"kind\":\"edit\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/q.txt\"}],\"diffs\":[{\"path\":\"ROOT/repo/q.txt\",\"newText\":\"\"}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#4\",\"message\":{\"role\":\"assistant\",\"content\":\"알겠습니다\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#9\",\"message\":{\"role\":\"user\",\"content\":\"멈춤\"},\"display\":\"멈춤\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#15\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"d1\",\"type\":\"function\",\"function\":{\"name\":\"Write\",\"arguments\":\"{\\\"file_path\\\":\\\"r.txt\\\",\\\"content\\\":\\\"r\\\"}\"}},{\"id\":\"d2\",\"type\":\"function\",\"function\":{\"name\":\"Read\",\"arguments\":\"{\\\"file_path\\\":\\\"note.txt\\\"}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"d1\",\"content\":\"썼습니다: ROOT/repo/r.txt (1줄)\"},\"tool\":{\"name\":\"Write\",\"title\":\"Write r.txt\",\"kind\":\"edit\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/r.txt\"}],\"diffs\":[{\"path\":\"ROOT/repo/r.txt\",\"newText\":\"r\"}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"d2\",\"content\":\"1\\tan new line\\n2\\t\\n\"},\"tool\":{\"name\":\"Read\",\"title\":\"Read note.txt\",\"kind\":\"read\",\"failed\":false,\"locations\":[{\"path\":\"ROOT/repo/note.txt\",\"line\":1}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#5\",\"message\":{\"role\":\"assistant\",\"content\":\"이어서\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#10\",\"message\":{\"role\":\"user\",\"content\":\"이어\"},\"display\":\"이어\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#6\",\"message\":{\"role\":\"assistant\",\"content\":\"(대본 없음)\"}}\n"
+  }
+ ]
+}

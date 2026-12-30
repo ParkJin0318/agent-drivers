@@ -1,0 +1,600 @@
+{
+ "scenario": {
+  "name": "MCP",
+  "mcp": {
+   "sse": false,
+   "tools": [
+    {
+     "name": "echo",
+     "description": "되돌려 말한다",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    },
+    {
+     "name": "shot",
+     "inputSchema": {
+      "type": "object"
+     }
+    },
+    {
+     "name": "bad",
+     "description": "실패한다"
+    }
+   ],
+   "results": {
+    "echo": {
+     "content": [
+      {
+       "type": "text",
+       "text": "echo"
+      },
+      {
+       "type": "text",
+       "text": "둘째"
+      }
+     ]
+    },
+    "shot": {
+     "content": [
+      {
+       "type": "image",
+       "data": "AAAA",
+       "mimeType": "image/png"
+      }
+     ]
+    },
+    "bad": {
+     "content": [
+      {
+       "type": "text",
+       "text": "망가짐"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  "turns": [
+   {
+    "calls": [
+     {
+      "id": "m1",
+      "name": "mcp__demo__echo",
+      "args": {
+       "text": "hi"
+      }
+     },
+     {
+      "id": "m2",
+      "name": "mcp__demo__shot",
+      "args": {}
+     },
+     {
+      "id": "m3",
+      "name": "mcp__demo__bad",
+      "args": {}
+     },
+     {
+      "id": "m4",
+      "name": "mcp__demo__none",
+      "args": {}
+     }
+    ]
+   },
+   {
+    "text": "끝"
+   }
+  ],
+  "steps": [
+   {
+    "op": "open"
+   },
+   {
+    "op": "prompt",
+    "text": "불러"
+   }
+  ],
+  "decisions": [
+   {
+    "kind": "selected",
+    "optionId": "allow"
+   },
+   {
+    "kind": "selected",
+    "optionId": "allow-session"
+   },
+   {
+    "kind": "selected",
+    "optionId": "allow"
+   }
+  ]
+ },
+ "results": [
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+      "options": [
+       {
+        "value": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+        "name": "Fake-7B-Q4"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 200,
+     "outputTokens": 20,
+     "totalTokens": 220
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "step": "open"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m1",
+    "name": "mcp__demo__echo",
+    "title": "mcp__demo__echo",
+    "kind": "other",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m2",
+    "name": "mcp__demo__shot",
+    "title": "mcp__demo__shot",
+    "kind": "other",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m3",
+    "name": "mcp__demo__bad",
+    "title": "mcp__demo__bad",
+    "kind": "other",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m4",
+    "name": "mcp__demo__none",
+    "title": "mcp__demo__none",
+    "kind": "other",
+    "status": "pending"
+   },
+   "created": true
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m1",
+    "name": "mcp__demo__echo",
+    "title": "mcp__demo__echo",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {
+     "text": "hi"
+    }
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "m1",
+    "toolName": "mcp__demo__echo",
+    "title": "mcp__demo__echo",
+    "kind": "other",
+    "input": {
+     "text": "hi"
+    },
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m1",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m1",
+    "status": "completed",
+    "text": "echo\n둘째"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m2",
+    "name": "mcp__demo__shot",
+    "title": "mcp__demo__shot",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {}
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "m2",
+    "toolName": "mcp__demo__shot",
+    "title": "mcp__demo__shot",
+    "kind": "other",
+    "input": {},
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m2",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m2",
+    "images": [
+     {
+      "mediaType": "image/png",
+      "data": "AAAA"
+     }
+    ]
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m2",
+    "status": "completed",
+    "text": "[이미지]"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m3",
+    "name": "mcp__demo__bad",
+    "title": "mcp__demo__bad",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {}
+   },
+   "created": true
+  },
+  {
+   "permission": {
+    "toolUseID": "m3",
+    "toolName": "mcp__demo__bad",
+    "title": "mcp__demo__bad",
+    "kind": "other",
+    "input": {},
+    "options": [
+     {
+      "optionId": "allow",
+      "name": "Allow",
+      "kind": "allow_once"
+     },
+     {
+      "optionId": "allow-session",
+      "name": "Allow for this session",
+      "kind": "allow_always"
+     },
+     {
+      "optionId": "reject",
+      "name": "Deny",
+      "kind": "reject_once"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m3",
+    "status": "in_progress"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m3",
+    "status": "failed",
+    "text": "망가짐"
+   },
+   "created": false
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m4",
+    "name": "mcp__demo__none",
+    "title": "mcp__demo__none",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {}
+   },
+   "created": true
+  },
+  {
+   "kind": "toolCall",
+   "update": {
+    "toolCallId": "m4",
+    "status": "failed",
+    "text": "없는 도구입니다: mcp__demo__none. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob, mcp__demo__echo, mcp__demo__shot, mcp__demo__bad"
+   },
+   "created": false
+  },
+  {
+   "kind": "agentText",
+   "text": "끝",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "exited": 0
+  }
+ ],
+ "pool": [
+  "{\"role\":\"system\",\"content\":\"당신은 사용자의 컴퓨터에서 도는 코딩 에이전트입니다. 도구로 파일을 읽고 고치고 명령을 실행해 맡은 일을 끝냅니다.\\n\\n## 일하는 방식\\n\\n- 고치기 전에 관련 파일을 읽어 확인합니다. 읽지 않은 코드를 짐작해 쓰지 않습니다.\\n- 도구 결과를 보고 다음 걸음을 정합니다. 서로 기대지 않는 읽기는 한 번에 여러 개 불러도 됩니다.\\n- 있는 파일은 Edit 로 필요한 곳만 바꿉니다. Write 는 새 파일이나 전체 교체에만 씁니다.\\n- 경로는 절대 경로나 작업 폴더 기준 상대 경로로 씁니다.\\n- 도구가 거절되거나 실패하면 그 이유를 읽고 방법을 바꿉니다. 같은 호출을 그대로 되풀이하지 않습니다.\\n- 사용자가 묻기만 했으면 답만 하고 파일을 고치지 않습니다.\\n- 끝나면 무엇을 했고 무엇이 남았는지 짧게 답합니다. 사용자가 쓴 언어로 답합니다.\\n- 작업 폴더·날짜·프로젝트 지시는 첫 사용자 메시지 앞의 <환경> 블록에 있습니다.\\n\"}",
+  "{\"role\":\"user\",\"content\":\"<환경>\\n- 작업 폴더: ROOT/repo\\n- 오늘: 2026-01-02\\n- 플랫폼: PLATFORM\\n</환경>\\n\\n불러\"}",
+  "[{\"type\":\"function\",\"function\":{\"name\":\"Read\",\"description\":\"텍스트 파일을 줄 번호와 함께 읽습니다. 긴 파일은 offset(1부터 세는 줄)과 limit 로 나눠 읽습니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"읽을 파일의 경로\"},\"offset\":{\"type\":\"integer\",\"description\":\"읽기 시작할 줄(1부터)\"},\"limit\":{\"type\":\"integer\",\"description\":\"읽을 줄 수\"}},\"required\":[\"file_path\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Write\",\"description\":\"파일 전체를 새 내용으로 씁니다. 없는 파일과 폴더는 만듭니다. 있는 파일의 일부만 바꿀 때는 Edit 를 씁니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"쓸 파일의 경로\"},\"content\":{\"type\":\"string\",\"description\":\"파일의 전체 내용\"}},\"required\":[\"file_path\",\"content\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Edit\",\"description\":\"파일에서 old_string 을 new_string 으로 바꿉니다. old_string 은 파일의 글과 공백까지 똑같아야 하고 한 번만 나와야 합니다(여러 곳을 모두 바꿀 때는 replace_all).\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"고칠 파일의 경로\"},\"old_string\":{\"type\":\"string\",\"description\":\"바꿀 원래 글\"},\"new_string\":{\"type\":\"string\",\"description\":\"새 글\"},\"replace_all\":{\"type\":\"boolean\",\"description\":\"나오는 곳을 모두 바꿀지\"}},\"required\":[\"file_path\",\"old_string\",\"new_string\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"description\":\"셸 명령을 작업 폴더에서 실행하고 표준 출력과 오류를 돌려줍니다. 명령마다 새 셸이라 cd 는 다음 명령에 남지 않습니다. 기본 제한 시간은 120초입니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"실행할 명령\"},\"timeout\":{\"type\":\"integer\",\"description\":\"제한 시간(초, 최대 600)\"}},\"required\":[\"command\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Grep\",\"description\":\"정규식으로 파일 내용을 찾습니다(ripgrep). 기본은 찾은 파일 목록이고, output_mode 를 content 로 하면 줄 번호와 함께 그 줄을 보여줍니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"찾을 정규식\"},\"path\":{\"type\":\"string\",\"description\":\"찾을 파일이나 폴더(기본은 작업 폴더)\"},\"glob\":{\"type\":\"string\",\"description\":\"파일 이름 거르개, 예: *.ts\"},\"ignore_case\":{\"type\":\"boolean\",\"description\":\"대소문자를 가리지 않을지\"},\"output_mode\":{\"type\":\"string\",\"enum\":[\"files_with_matches\",\"content\"],\"description\":\"결과 모양\"}},\"required\":[\"pattern\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Glob\",\"description\":\"glob 패턴으로 파일 경로를 찾습니다. 예: **/*.ts, src/**/test*.py\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"glob 패턴\"},\"path\":{\"type\":\"string\",\"description\":\"찾기 시작할 폴더(기본은 작업 폴더)\"}},\"required\":[\"pattern\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__echo\",\"description\":\"되돌려 말한다\",\"parameters\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__shot\",\"description\":\"\",\"parameters\":{\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__bad\",\"description\":\"실패한다\",\"parameters\":{\"type\":\"object\",\"properties\":{}}}}]",
+  "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"m1\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__echo\",\"arguments\":\"{\\\"text\\\":\\\"hi\\\"}\"}},{\"id\":\"m2\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__shot\",\"arguments\":\"{}\"}},{\"id\":\"m3\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__bad\",\"arguments\":\"{}\"}},{\"id\":\"m4\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__none\",\"arguments\":\"{}\"}}]}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"m1\",\"content\":\"echo\\n둘째\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"m2\",\"content\":\"[이미지]\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"m3\",\"content\":\"망가짐\"}",
+  "{\"role\":\"tool\",\"tool_call_id\":\"m4\",\"content\":\"없는 도구입니다: mcp__demo__none. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob, mcp__demo__echo, mcp__demo__shot, mcp__demo__bad\"}"
+ ],
+ "requests": [
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/models/Fake-7B-Q4-00001-of-00002.gguf\",\"messages\":[0,1,3,4,5,6,7],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}"
+ ],
+ "mcpRequests": [
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"agent-drivers-local\",\"version\":\"1.0.0\"}}}"
+  },
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x",
+    "mcp-session-id": "session-1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+  },
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x",
+    "mcp-session-id": "session-1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}"
+  },
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x",
+    "mcp-session-id": "session-1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"echo\",\"arguments\":{\"text\":\"hi\"}}}"
+  },
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x",
+    "mcp-session-id": "session-1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"shot\",\"arguments\":{}}}"
+  },
+  {
+   "url": "http://mcp.invalid/demo",
+   "method": "POST",
+   "headers": {
+    "accept": "application/json, text/event-stream",
+    "content-type": "application/json",
+    "authorization": "Bearer x",
+    "mcp-session-id": "session-1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"bad\",\"arguments\":{}}}"
+  }
+ ],
+ "written": [
+  {
+   "name": "local-models.json",
+   "text": "{\n  \"models\": [\n    \"/models/Fake-7B-Q4-00001-of-00002.gguf\"\n  ]\n}\n"
+  },
+  {
+   "name": "local-sessions/#1.jsonl",
+   "text": "{\"type\":\"session\",\"id\":\"#1\",\"cwd\":\"ROOT/repo\",\"createdAt\":\"NOW\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#3\",\"message\":{\"role\":\"user\",\"content\":\"불러\"},\"display\":\"불러\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#4\",\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"m1\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__echo\",\"arguments\":\"{\\\"text\\\":\\\"hi\\\"}\"}},{\"id\":\"m2\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__shot\",\"arguments\":\"{}\"}},{\"id\":\"m3\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__bad\",\"arguments\":\"{}\"}},{\"id\":\"m4\",\"type\":\"function\",\"function\":{\"name\":\"mcp__demo__none\",\"arguments\":\"{}\"}}]}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"m1\",\"content\":\"echo\\n둘째\"},\"tool\":{\"name\":\"mcp__demo__echo\",\"title\":\"mcp__demo__echo\",\"kind\":\"other\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"m2\",\"content\":\"[이미지]\"},\"tool\":{\"name\":\"mcp__demo__shot\",\"title\":\"mcp__demo__shot\",\"kind\":\"other\",\"failed\":false}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"m3\",\"content\":\"망가짐\"},\"tool\":{\"name\":\"mcp__demo__bad\",\"title\":\"mcp__demo__bad\",\"kind\":\"other\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"message\":{\"role\":\"tool\",\"tool_call_id\":\"m4\",\"content\":\"없는 도구입니다: mcp__demo__none. 쓸 수 있는 도구: Read, Write, Edit, Bash, Grep, Glob, mcp__demo__echo, mcp__demo__shot, mcp__demo__bad\"},\"tool\":{\"name\":\"mcp__demo__none\",\"title\":\"mcp__demo__none\",\"kind\":\"other\",\"failed\":true}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#2\",\"message\":{\"role\":\"assistant\",\"content\":\"끝\"}}\n"
+  }
+ ]
+}

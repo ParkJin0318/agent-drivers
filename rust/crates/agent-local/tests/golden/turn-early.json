@@ -1,0 +1,173 @@
+{
+ "scenario": {
+  "name": "열기 전에 바꾼 이름",
+  "turns": [],
+  "steps": [
+   {
+    "op": "rename",
+    "title": "x"
+   },
+   {
+    "op": "prompt",
+    "text": "x"
+   },
+   {
+    "op": "open"
+   },
+   {
+    "op": "rename",
+    "title": "첫 이름"
+   }
+  ]
+ },
+ "results": [
+  {
+   "error": "The session isn't running.",
+   "code": "closed"
+  },
+  {
+   "error": "The session isn't running.",
+   "code": "closed"
+  },
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+      "options": [
+       {
+        "value": "/models/Fake-7B-Q4-00001-of-00002.gguf",
+        "name": "Fake-7B-Q4"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  },
+  {
+   "ok": null
+  }
+ ],
+ "events": [
+  {
+   "step": "rename"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "step": "open"
+  },
+  {
+   "step": "rename"
+  },
+  {
+   "exited": 0
+  }
+ ],
+ "pool": [],
+ "requests": [],
+ "mcpRequests": [],
+ "written": [
+  {
+   "name": "local-models.json",
+   "text": "{\n  \"models\": [\n    \"/models/Fake-7B-Q4-00001-of-00002.gguf\"\n  ]\n}\n"
+  },
+  {
+   "name": "local-sessions/#1.jsonl",
+   "text": "{\"type\":\"session\",\"id\":\"#1\",\"cwd\":\"ROOT/repo\",\"createdAt\":\"NOW\"}\n"
+  },
+  {
+   "name": "local-sessions/#1.title",
+   "text": "첫 이름"
+  }
+ ]
+}

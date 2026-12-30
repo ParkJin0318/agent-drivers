@@ -1,0 +1,884 @@
+{
+ "scenario": {
+  "name": "글과 설정",
+  "files": {
+   "AGENTS.md": "짧게 답한다"
+  },
+  "models": [
+   "a.gguf",
+   "/m/b-Q4_K_M.gguf"
+  ],
+  "spec": {
+   "systemPromptAppend": "덧붙임",
+   "additionalDirectories": [
+    "/extra"
+   ]
+  },
+  "turns": [
+   {
+    "reasoning": "생각한다",
+    "text": "안녕하세요",
+    "usage": {
+     "prompt": 120,
+     "completion": 8
+    }
+   },
+   {
+    "text": "계획",
+    "finish": "length"
+   },
+   {},
+   {
+    "reasoning": "생각만"
+   }
+  ],
+  "steps": [
+   {
+    "op": "open"
+   },
+   {
+    "op": "prompt",
+    "text": "안녕"
+   },
+   {
+    "op": "config",
+    "id": "model",
+    "value": "/m/b-Q4_K_M.gguf"
+   },
+   {
+    "op": "config",
+    "id": "thinking",
+    "value": "off"
+   },
+   {
+    "op": "config",
+    "id": "mode",
+    "value": "plan"
+   },
+   {
+    "op": "config",
+    "id": "model",
+    "value": "none"
+   },
+   {
+    "op": "config",
+    "id": "mode",
+    "value": "none"
+   },
+   {
+    "op": "config",
+    "id": "none",
+    "value": "x"
+   },
+   {
+    "op": "prompt",
+    "text": "계획만",
+    "files": [
+     {
+      "path": "/a.txt",
+      "directory": false
+     },
+     {
+      "path": "/dir",
+      "directory": true
+     }
+    ],
+    "images": 2
+   },
+   {
+    "op": "prompt",
+    "text": "  "
+   },
+   {
+    "op": "prompt",
+    "text": "생각"
+   },
+   {
+    "op": "rename",
+    "title": " 새 이름 "
+   },
+   {
+    "op": "reopen",
+    "replay": true
+   },
+   {
+    "op": "prompt",
+    "text": "다시"
+   },
+   {
+    "op": "options"
+   }
+  ]
+ },
+ "results": [
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "a.gguf",
+      "options": [
+       {
+        "value": "a.gguf",
+        "name": "a"
+       },
+       {
+        "value": "/m/b-Q4_K_M.gguf",
+        "name": "b-Q4_K_M"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 120,
+     "outputTokens": 8,
+     "totalTokens": 128
+    }
+   }
+  },
+  {
+   "ok": [
+    {
+     "id": "model",
+     "name": "Model",
+     "category": "model",
+     "currentValue": "/m/b-Q4_K_M.gguf",
+     "options": [
+      {
+       "value": "a.gguf",
+       "name": "a"
+      },
+      {
+       "value": "/m/b-Q4_K_M.gguf",
+       "name": "b-Q4_K_M"
+      }
+     ]
+    },
+    {
+     "id": "thinking",
+     "name": "Thinking",
+     "category": "thought_level",
+     "currentValue": "on",
+     "options": [
+      {
+       "value": "on",
+       "name": "Thinking on"
+      },
+      {
+       "value": "off",
+       "name": "Thinking off"
+      }
+     ]
+    },
+    {
+     "id": "mode",
+     "name": "Mode",
+     "category": "mode",
+     "currentValue": "default",
+     "options": [
+      {
+       "value": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "value": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "value": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "value": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ok": [
+    {
+     "id": "model",
+     "name": "Model",
+     "category": "model",
+     "currentValue": "/m/b-Q4_K_M.gguf",
+     "options": [
+      {
+       "value": "a.gguf",
+       "name": "a"
+      },
+      {
+       "value": "/m/b-Q4_K_M.gguf",
+       "name": "b-Q4_K_M"
+      }
+     ]
+    },
+    {
+     "id": "thinking",
+     "name": "Thinking",
+     "category": "thought_level",
+     "currentValue": "off",
+     "options": [
+      {
+       "value": "on",
+       "name": "Thinking on"
+      },
+      {
+       "value": "off",
+       "name": "Thinking off"
+      }
+     ]
+    },
+    {
+     "id": "mode",
+     "name": "Mode",
+     "category": "mode",
+     "currentValue": "default",
+     "options": [
+      {
+       "value": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "value": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "value": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "value": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ok": [
+    {
+     "id": "model",
+     "name": "Model",
+     "category": "model",
+     "currentValue": "/m/b-Q4_K_M.gguf",
+     "options": [
+      {
+       "value": "a.gguf",
+       "name": "a"
+      },
+      {
+       "value": "/m/b-Q4_K_M.gguf",
+       "name": "b-Q4_K_M"
+      }
+     ]
+    },
+    {
+     "id": "thinking",
+     "name": "Thinking",
+     "category": "thought_level",
+     "currentValue": "off",
+     "options": [
+      {
+       "value": "on",
+       "name": "Thinking on"
+      },
+      {
+       "value": "off",
+       "name": "Thinking off"
+      }
+     ]
+    },
+    {
+     "id": "mode",
+     "name": "Mode",
+     "category": "mode",
+     "currentValue": "plan",
+     "options": [
+      {
+       "value": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "value": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "value": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "value": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "error": "The local model server doesn't offer none.",
+   "code": "rejected"
+  },
+  {
+   "error": "Unknown mode: none",
+   "code": "rejected"
+  },
+  {
+   "error": "Local model sessions don't have the setting none.",
+   "code": "unsupported"
+  },
+  {
+   "ok": {
+    "stopReason": "max_tokens",
+    "usage": {
+     "inputTokens": 100,
+     "outputTokens": 10,
+     "totalTokens": 110
+    }
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 100,
+     "outputTokens": 10,
+     "totalTokens": 110
+    }
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 100,
+     "outputTokens": 10,
+     "totalTokens": 110
+    }
+   }
+  },
+  {
+   "ok": null
+  },
+  {
+   "ok": {
+    "sessionID": "#1",
+    "abilities": {
+     "fork": false,
+     "steering": false,
+     "denyFeedback": true,
+     "sideQuestion": false,
+     "stopTask": false,
+     "mcpControl": false,
+     "taskOutput": false,
+     "fileRewind": false,
+     "reload": false,
+     "inspect": false,
+     "background": false,
+     "rename": true
+    },
+    "modes": {
+     "current": "default",
+     "modes": [
+      {
+       "id": "default",
+       "name": "Default",
+       "description": "Ask before edits and commands."
+      },
+      {
+       "id": "acceptEdits",
+       "name": "Accept edits",
+       "description": "Edit files without asking. Ask before commands."
+      },
+      {
+       "id": "plan",
+       "name": "Plan",
+       "description": "Read and plan. Don't edit files."
+      },
+      {
+       "id": "bypassPermissions",
+       "name": "Bypass permissions",
+       "description": "Approve every tool call without asking."
+      }
+     ]
+    },
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "a.gguf",
+      "options": [
+       {
+        "value": "a.gguf",
+        "name": "a"
+       },
+       {
+        "value": "/m/b-Q4_K_M.gguf",
+        "name": "b-Q4_K_M"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ],
+    "agentVersion": "b13145-test"
+   }
+  },
+  {
+   "ok": {
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 100,
+     "outputTokens": 10,
+     "totalTokens": 110
+    }
+   }
+  },
+  {
+   "ok": {
+    "modes": [
+     {
+      "id": "default",
+      "name": "Default",
+      "description": "Ask before edits and commands."
+     },
+     {
+      "id": "acceptEdits",
+      "name": "Accept edits",
+      "description": "Edit files without asking. Ask before commands."
+     },
+     {
+      "id": "plan",
+      "name": "Plan",
+      "description": "Read and plan. Don't edit files."
+     },
+     {
+      "id": "bypassPermissions",
+      "name": "Bypass permissions",
+      "description": "Approve every tool call without asking."
+     }
+    ],
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "a.gguf",
+      "options": [
+       {
+        "value": "a.gguf",
+        "name": "a"
+       },
+       {
+        "value": "/m/b-Q4_K_M.gguf",
+        "name": "b-Q4_K_M"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "step": "open"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "thought",
+   "text": "생각"
+  },
+  {
+   "kind": "thought",
+   "text": "한다"
+  },
+  {
+   "kind": "agentText",
+   "text": "안녕하",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "agentText",
+   "text": "세요",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "usage",
+   "used": 128,
+   "size": 32768
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "config"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "agentText",
+   "text": "계",
+   "messageID": "msg-#3"
+  },
+  {
+   "kind": "agentText",
+   "text": "획",
+   "messageID": "msg-#3"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "thought",
+   "text": "생각"
+  },
+  {
+   "kind": "thought",
+   "text": "만"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "rename"
+  },
+  {
+   "step": "reopen"
+  },
+  {
+   "exited": 0
+  },
+  {
+   "kind": "userText",
+   "text": "안녕",
+   "messageID": "user-#4"
+  },
+  {
+   "kind": "thought",
+   "text": "생각한다"
+  },
+  {
+   "kind": "agentText",
+   "text": "안녕하세요",
+   "messageID": "msg-#2"
+  },
+  {
+   "kind": "userText",
+   "text": "계획만",
+   "messageID": "user-#5"
+  },
+  {
+   "kind": "userFile",
+   "path": "/a.txt",
+   "directory": false
+  },
+  {
+   "kind": "userFile",
+   "path": "/dir",
+   "directory": true
+  },
+  {
+   "kind": "agentText",
+   "text": "계획",
+   "messageID": "msg-#3"
+  },
+  {
+   "kind": "userText",
+   "text": "  ",
+   "messageID": "user-#6"
+  },
+  {
+   "kind": "userText",
+   "text": "생각",
+   "messageID": "user-#7"
+  },
+  {
+   "kind": "thought",
+   "text": "생각만"
+  },
+  {
+   "step": "prompt"
+  },
+  {
+   "kind": "agentText",
+   "text": "(대본 ",
+   "messageID": "msg-#8"
+  },
+  {
+   "kind": "agentText",
+   "text": "없음)",
+   "messageID": "msg-#8"
+  },
+  {
+   "kind": "usage",
+   "used": 110,
+   "size": 32768
+  },
+  {
+   "step": "options"
+  },
+  {
+   "exited": 0
+  }
+ ],
+ "pool": [
+  "{\"role\":\"system\",\"content\":\"당신은 사용자의 컴퓨터에서 도는 코딩 에이전트입니다. 도구로 파일을 읽고 고치고 명령을 실행해 맡은 일을 끝냅니다.\\n\\n## 일하는 방식\\n\\n- 고치기 전에 관련 파일을 읽어 확인합니다. 읽지 않은 코드를 짐작해 쓰지 않습니다.\\n- 도구 결과를 보고 다음 걸음을 정합니다. 서로 기대지 않는 읽기는 한 번에 여러 개 불러도 됩니다.\\n- 있는 파일은 Edit 로 필요한 곳만 바꿉니다. Write 는 새 파일이나 전체 교체에만 씁니다.\\n- 경로는 절대 경로나 작업 폴더 기준 상대 경로로 씁니다.\\n- 도구가 거절되거나 실패하면 그 이유를 읽고 방법을 바꿉니다. 같은 호출을 그대로 되풀이하지 않습니다.\\n- 사용자가 묻기만 했으면 답만 하고 파일을 고치지 않습니다.\\n- 끝나면 무엇을 했고 무엇이 남았는지 짧게 답합니다. 사용자가 쓴 언어로 답합니다.\\n- 작업 폴더·날짜·프로젝트 지시는 첫 사용자 메시지 앞의 <환경> 블록에 있습니다.\\n\\n덧붙임\"}",
+  "{\"role\":\"user\",\"content\":\"<환경>\\n- 작업 폴더: ROOT/repo\\n- 오늘: 2026-01-02\\n- 플랫폼: PLATFORM\\n- 함께 쓸 수 있는 폴더: /extra\\n\\n## 프로젝트 지시(AGENTS.md)\\n\\n짧게 답한다\\n</환경>\\n\\n안녕\"}",
+  "[{\"type\":\"function\",\"function\":{\"name\":\"Read\",\"description\":\"텍스트 파일을 줄 번호와 함께 읽습니다. 긴 파일은 offset(1부터 세는 줄)과 limit 로 나눠 읽습니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"읽을 파일의 경로\"},\"offset\":{\"type\":\"integer\",\"description\":\"읽기 시작할 줄(1부터)\"},\"limit\":{\"type\":\"integer\",\"description\":\"읽을 줄 수\"}},\"required\":[\"file_path\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Write\",\"description\":\"파일 전체를 새 내용으로 씁니다. 없는 파일과 폴더는 만듭니다. 있는 파일의 일부만 바꿀 때는 Edit 를 씁니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"쓸 파일의 경로\"},\"content\":{\"type\":\"string\",\"description\":\"파일의 전체 내용\"}},\"required\":[\"file_path\",\"content\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Edit\",\"description\":\"파일에서 old_string 을 new_string 으로 바꿉니다. old_string 은 파일의 글과 공백까지 똑같아야 하고 한 번만 나와야 합니다(여러 곳을 모두 바꿀 때는 replace_all).\",\"parameters\":{\"type\":\"object\",\"properties\":{\"file_path\":{\"type\":\"string\",\"description\":\"고칠 파일의 경로\"},\"old_string\":{\"type\":\"string\",\"description\":\"바꿀 원래 글\"},\"new_string\":{\"type\":\"string\",\"description\":\"새 글\"},\"replace_all\":{\"type\":\"boolean\",\"description\":\"나오는 곳을 모두 바꿀지\"}},\"required\":[\"file_path\",\"old_string\",\"new_string\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Bash\",\"description\":\"셸 명령을 작업 폴더에서 실행하고 표준 출력과 오류를 돌려줍니다. 명령마다 새 셸이라 cd 는 다음 명령에 남지 않습니다. 기본 제한 시간은 120초입니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"실행할 명령\"},\"timeout\":{\"type\":\"integer\",\"description\":\"제한 시간(초, 최대 600)\"}},\"required\":[\"command\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Grep\",\"description\":\"정규식으로 파일 내용을 찾습니다(ripgrep). 기본은 찾은 파일 목록이고, output_mode 를 content 로 하면 줄 번호와 함께 그 줄을 보여줍니다.\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"찾을 정규식\"},\"path\":{\"type\":\"string\",\"description\":\"찾을 파일이나 폴더(기본은 작업 폴더)\"},\"glob\":{\"type\":\"string\",\"description\":\"파일 이름 거르개, 예: *.ts\"},\"ignore_case\":{\"type\":\"boolean\",\"description\":\"대소문자를 가리지 않을지\"},\"output_mode\":{\"type\":\"string\",\"enum\":[\"files_with_matches\",\"content\"],\"description\":\"결과 모양\"}},\"required\":[\"pattern\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"Glob\",\"description\":\"glob 패턴으로 파일 경로를 찾습니다. 예: **/*.ts, src/**/test*.py\",\"parameters\":{\"type\":\"object\",\"properties\":{\"pattern\":{\"type\":\"string\",\"description\":\"glob 패턴\"},\"path\":{\"type\":\"string\",\"description\":\"찾기 시작할 폴더(기본은 작업 폴더)\"}},\"required\":[\"pattern\"]}}}]",
+  "{\"role\":\"assistant\",\"content\":\"안녕하세요\",\"reasoning_content\":\"생각한다\"}",
+  "{\"role\":\"user\",\"content\":\"계획만\\n\\n첨부한 경로:\\n- /a.txt\\n- /dir (폴더)\\n\\n(이미지 2개가 첨부됐지만 이 모델은 이미지를 보지 못합니다.)\\n\\n(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"}",
+  "{\"role\":\"assistant\",\"content\":\"계획\"}",
+  "{\"role\":\"user\",\"content\":\"(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"}",
+  "{\"role\":\"user\",\"content\":\"생각\\n\\n(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"}",
+  "{\"role\":\"assistant\",\"content\":null,\"reasoning_content\":\"생각만\"}",
+  "{\"role\":\"user\",\"content\":\"다시\"}"
+ ],
+ "requests": [
+  "{\"model\":\"a.gguf\",\"messages\":[0,1],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}",
+  "{\"model\":\"/m/b-Q4_K_M.gguf\",\"messages\":[0,1,3,4],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":false},\"tools\":2}",
+  "{\"model\":\"/m/b-Q4_K_M.gguf\",\"messages\":[0,1,3,4,5,6],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":false},\"tools\":2}",
+  "{\"model\":\"/m/b-Q4_K_M.gguf\",\"messages\":[0,1,3,4,5,6,7],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":false},\"tools\":2}",
+  "{\"model\":\"a.gguf\",\"messages\":[0,1,3,4,5,6,7,8,9],\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":true},\"tools\":2}"
+ ],
+ "mcpRequests": [],
+ "written": [
+  {
+   "name": "repo/AGENTS.md",
+   "text": "짧게 답한다"
+  },
+  {
+   "name": "local-models.json",
+   "text": "{\n  \"models\": [\n    \"a.gguf\",\n    \"/m/b-Q4_K_M.gguf\"\n  ]\n}\n"
+  },
+  {
+   "name": "local-sessions/#1.jsonl",
+   "text": "{\"type\":\"session\",\"id\":\"#1\",\"cwd\":\"ROOT/repo\",\"createdAt\":\"NOW\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#4\",\"message\":{\"role\":\"user\",\"content\":\"안녕\"},\"display\":\"안녕\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#2\",\"message\":{\"role\":\"assistant\",\"content\":\"안녕하세요\",\"reasoning_content\":\"생각한다\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#5\",\"message\":{\"role\":\"user\",\"content\":\"계획만\\n\\n첨부한 경로:\\n- /a.txt\\n- /dir (폴더)\\n\\n(이미지 2개가 첨부됐지만 이 모델은 이미지를 보지 못합니다.)\\n\\n(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"},\"display\":\"계획만\",\"files\":[{\"path\":\"/a.txt\",\"directory\":false},{\"path\":\"/dir\",\"directory\":true}]}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#3\",\"message\":{\"role\":\"assistant\",\"content\":\"계획\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#6\",\"message\":{\"role\":\"user\",\"content\":\"(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"},\"display\":\"  \"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#7\",\"message\":{\"role\":\"user\",\"content\":\"생각\\n\\n(지금은 계획 모드입니다. 파일을 고치거나 상태를 바꾸는 명령을 실행하지 말고, 읽고 조사해 계획만 세워 답합니다.)\"},\"display\":\"생각\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#9\",\"message\":{\"role\":\"assistant\",\"content\":null,\"reasoning_content\":\"생각만\"}}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"user-#10\",\"message\":{\"role\":\"user\",\"content\":\"다시\"},\"display\":\"다시\"}\n{\"type\":\"message\",\"at\":\"NOW\",\"id\":\"msg-#8\",\"message\":{\"role\":\"assistant\",\"content\":\"(대본 없음)\"}}\n"
+  },
+  {
+   "name": "local-sessions/#1.title",
+   "text": "새 이름"
+  }
+ ]
+}

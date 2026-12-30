@@ -1,0 +1,120 @@
+{
+ "scenario": {
+  "name": "모델이 없는 서버",
+  "models": [],
+  "turns": [],
+  "steps": [
+   {
+    "op": "open"
+   },
+   {
+    "op": "options"
+   }
+  ]
+ },
+ "results": [
+  {
+   "error": "The local model server at http://fake-llm.invalid/v1 lists no models.",
+   "code": "rejected"
+  },
+  {
+   "ok": {
+    "modes": [
+     {
+      "id": "default",
+      "name": "Default",
+      "description": "Ask before edits and commands."
+     },
+     {
+      "id": "acceptEdits",
+      "name": "Accept edits",
+      "description": "Edit files without asking. Ask before commands."
+     },
+     {
+      "id": "plan",
+      "name": "Plan",
+      "description": "Read and plan. Don't edit files."
+     },
+     {
+      "id": "bypassPermissions",
+      "name": "Bypass permissions",
+      "description": "Approve every tool call without asking."
+     }
+    ],
+    "configOptions": [
+     {
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "currentValue": "local",
+      "options": [
+       {
+        "value": "local",
+        "name": "local"
+       }
+      ]
+     },
+     {
+      "id": "thinking",
+      "name": "Thinking",
+      "category": "thought_level",
+      "currentValue": "on",
+      "options": [
+       {
+        "value": "on",
+        "name": "Thinking on"
+       },
+       {
+        "value": "off",
+        "name": "Thinking off"
+       }
+      ]
+     },
+     {
+      "id": "mode",
+      "name": "Mode",
+      "category": "mode",
+      "currentValue": "default",
+      "options": [
+       {
+        "value": "default",
+        "name": "Default",
+        "description": "Ask before edits and commands."
+       },
+       {
+        "value": "acceptEdits",
+        "name": "Accept edits",
+        "description": "Edit files without asking. Ask before commands."
+       },
+       {
+        "value": "plan",
+        "name": "Plan",
+        "description": "Read and plan. Don't edit files."
+       },
+       {
+        "value": "bypassPermissions",
+        "name": "Bypass permissions",
+        "description": "Approve every tool call without asking."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "step": "open"
+  },
+  {
+   "step": "options"
+  },
+  {
+   "exited": 0
+  }
+ ],
+ "pool": [],
+ "requests": [],
+ "mcpRequests": [],
+ "written": []
+}

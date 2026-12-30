@@ -1,0 +1,3478 @@
+{
+ "files": [
+  "a.ts",
+  "b.ts",
+  "한글.md",
+  ".env",
+  ".github/workflows/ci.yml",
+  ".github/dependabot.yml",
+  ".github/.keep",
+  "src/index.ts",
+  "src/a.test.ts",
+  "src/lib/x.ts",
+  "src/lib/y.js",
+  "src/lib/.hidden/z.ts",
+  "src/lib/deep/er/w.ts",
+  "docs/a b.md",
+  "docs/[x].md",
+  "node_modules/p/i.js",
+  "dist/o.js",
+  "src/.dot.ts",
+  "src/lib/q{1}.ts",
+  "src/lib/link/t.ts",
+  "sub/dist/n.ts",
+  "sub/keep/n.ts",
+  "odd/w}.ts",
+  "odd/w].ts",
+  "odd/!n.ts",
+  "odd/a,b.ts",
+  "odd/c^d.ts",
+  "odd/e-f.ts",
+  "odd/g\\h.ts"
+ ],
+ "directories": [
+  "empty.ts"
+ ],
+ "links": [
+  [
+   "link.ts",
+   "a.ts"
+  ],
+  [
+   "linkdir",
+   "src"
+  ],
+  [
+   "broken.ts",
+   "none"
+  ],
+  [
+   "src/in.ts",
+   "a.ts"
+  ]
+ ],
+ "scans": [
+  {
+   "pattern": "*",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "**",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "dist/o.js",
+    "docs/[x].md",
+    "docs/a b.md",
+    "node_modules/p/i.js",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "**/*",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "dist/o.js",
+    "docs/[x].md",
+    "docs/a b.md",
+    "node_modules/p/i.js",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "**/",
+   "found": []
+  },
+  {
+   "pattern": "*/",
+   "found": []
+  },
+  {
+   "pattern": "*.ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "**/*.ts",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "src/**",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "src/**/*.ts",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/**/",
+   "found": []
+  },
+  {
+   "pattern": "src/*",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "src",
+   "found": []
+  },
+  {
+   "pattern": "src/",
+   "found": []
+  },
+  {
+   "pattern": "a.ts",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "./a.ts",
+   "found": [
+    "./a.ts"
+   ]
+  },
+  {
+   "pattern": "./src/*.ts",
+   "found": [
+    "./src/a.test.ts",
+    "./src/index.ts"
+   ]
+  },
+  {
+   "pattern": "../root/a.ts",
+   "found": [
+    "../root/a.ts"
+   ]
+  },
+  {
+   "pattern": "../root/*.ts",
+   "found": [
+    "../root/a.ts",
+    "../root/b.ts"
+   ]
+  },
+  {
+   "pattern": "src/../a.ts",
+   "found": [
+    "src/../a.ts"
+   ]
+  },
+  {
+   "pattern": "src/./a.test.ts",
+   "found": [
+    "src/./a.test.ts"
+   ]
+  },
+  {
+   "pattern": "ROOT/*.ts",
+   "found": [
+    "ROOT/a.ts",
+    "ROOT/b.ts"
+   ]
+  },
+  {
+   "pattern": "ROOT/src/**/*.ts",
+   "found": [
+    "ROOT/src/a.test.ts",
+    "ROOT/src/index.ts",
+    "ROOT/src/lib/deep/er/w.ts",
+    "ROOT/src/lib/link/t.ts",
+    "ROOT/src/lib/q{1}.ts",
+    "ROOT/src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "ROOT/a.ts",
+   "found": []
+  },
+  {
+   "pattern": "ROOT/src",
+   "found": []
+  },
+  {
+   "pattern": "ROOT/src/index.ts",
+   "found": []
+  },
+  {
+   "pattern": "ROOT/.*",
+   "found": [
+    "ROOT/.env"
+   ]
+  },
+  {
+   "pattern": "ROOT/**/x.ts",
+   "found": [
+    "ROOT/src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": ".env",
+   "found": [
+    ".env"
+   ]
+  },
+  {
+   "pattern": ".*",
+   "found": [
+    ".env"
+   ]
+  },
+  {
+   "pattern": ".github/**",
+   "found": [
+    ".github/dependabot.yml",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  {
+   "pattern": ".github/**/*.yml",
+   "found": [
+    ".github/dependabot.yml",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  {
+   "pattern": ".github/*",
+   "found": [
+    ".github/dependabot.yml"
+   ]
+  },
+  {
+   "pattern": "**/.github/**",
+   "found": [
+    ".github/dependabot.yml",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  {
+   "pattern": "**/.*",
+   "found": [
+    ".env",
+    "src/.dot.ts"
+   ]
+  },
+  {
+   "pattern": "src/.*",
+   "found": [
+    "src/.dot.ts"
+   ]
+  },
+  {
+   "pattern": "**/*.{ts,js}",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "dist/o.js",
+    "node_modules/p/i.js",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "{a,b}.ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "{src,docs}/*",
+   "found": [
+    "docs/[x].md",
+    "docs/a b.md",
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "{src/lib,docs}/*",
+   "found": []
+  },
+  {
+   "pattern": "src/{lib,none}/**/*.ts",
+   "found": [
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/{x,y}.{ts,js}",
+   "found": [
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "[ab].ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "[!a].ts",
+   "found": [
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "[^a].ts",
+   "found": [
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "[a-b].ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "?.ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "??.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/lib/**",
+   "found": [
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "**/lib/*.ts",
+   "found": [
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "**/w.ts",
+   "found": [
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "src/**/**/*.ts",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/**x.ts",
+   "found": [
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/**/w.ts",
+   "found": [
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "한글.*",
+   "found": [
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "한?.md",
+   "found": [
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "docs/a b.md",
+   "found": [
+    "docs/a b.md"
+   ]
+  },
+  {
+   "pattern": "docs/\\[x\\].md",
+   "found": [
+    "docs/[x].md"
+   ]
+  },
+  {
+   "pattern": "docs/[[]x].md",
+   "found": [
+    "docs/[x].md"
+   ]
+  },
+  {
+   "pattern": "!a.ts",
+   "found": [
+    "b.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "!*.ts",
+   "found": [
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "src/!index.ts",
+   "found": [
+    "src/a.test.ts"
+   ]
+  },
+  {
+   "pattern": "!src/*.ts",
+   "found": [
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts"
+   ]
+  },
+  {
+   "pattern": "link.ts",
+   "found": [
+    "link.ts"
+   ]
+  },
+  {
+   "pattern": "linkdir/*",
+   "found": [
+    "linkdir/a.test.ts",
+    "linkdir/index.ts"
+   ]
+  },
+  {
+   "pattern": "linkdir/**/*.ts",
+   "found": [
+    "linkdir/a.test.ts",
+    "linkdir/index.ts",
+    "linkdir/lib/deep/er/w.ts",
+    "linkdir/lib/link/t.ts",
+    "linkdir/lib/q{1}.ts",
+    "linkdir/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "*link*",
+   "found": []
+  },
+  {
+   "pattern": "broken.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/deep/**/*.ts",
+   "found": [
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "src//a.test.ts",
+   "found": [
+    "src/a.test.ts"
+   ]
+  },
+  {
+   "pattern": "//*.ts",
+   "found": []
+  },
+  {
+   "pattern": "",
+   "found": []
+  },
+  {
+   "pattern": "**/*.TS",
+   "found": []
+  },
+  {
+   "pattern": "*.ts/",
+   "found": []
+  },
+  {
+   "pattern": "src/lib/q\\{1\\}.ts",
+   "found": [
+    "src/lib/q{1}.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/q{1}.ts",
+   "found": []
+  },
+  {
+   "pattern": "{*.ts,docs/*.md}",
+   "found": []
+  },
+  {
+   "pattern": "{**/x.ts,a.ts}",
+   "found": []
+  },
+  {
+   "pattern": "src/{lib/x,index}.ts",
+   "found": []
+  },
+  {
+   "pattern": "***/*.ts",
+   "found": [
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "**/**",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "dist/o.js",
+    "docs/[x].md",
+    "docs/a b.md",
+    "node_modules/p/i.js",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "a.ts/**",
+   "found": []
+  },
+  {
+   "pattern": "a.ts/*",
+   "found": []
+  },
+  {
+   "pattern": "nope/*.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/src/*.ts",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/{,deep/er/}w.ts",
+   "found": []
+  },
+  {
+   "pattern": "src/lib/[.]hidden/*",
+   "found": []
+  },
+  {
+   "pattern": "*/index.ts",
+   "found": [
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "*/lib/*.ts",
+   "found": [
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "*/*/*.ts",
+   "found": [
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "**/../a.ts",
+   "found": []
+  },
+  {
+   "pattern": "src/*/../index.ts",
+   "found": [
+    "src/lib/../index.ts"
+   ]
+  },
+  {
+   "pattern": "**/*.ts*",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "**/{a,b}.ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "{a.ts",
+   "found": []
+  },
+  {
+   "pattern": "[ab.ts",
+   "found": []
+  },
+  {
+   "pattern": "a.ts}",
+   "found": []
+  },
+  {
+   "pattern": "empty.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/*.md",
+   "found": [
+    "docs/[x].md",
+    "docs/a b.md",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "*.{md,ts}",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "*.{m{d,x},ts}",
+   "found": [
+    "a.ts",
+    "b.ts",
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "**/link.ts",
+   "found": []
+  },
+  {
+   "pattern": "*/in.ts",
+   "found": [
+    "src/in.ts"
+   ]
+  },
+  {
+   "pattern": "src/in.ts",
+   "found": [
+    "src/in.ts"
+   ]
+  },
+  {
+   "pattern": "**/in.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/linkdir/*.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/.env",
+   "found": [
+    ".env"
+   ]
+  },
+  {
+   "pattern": "src/lib/.hidden/*",
+   "found": [
+    "src/lib/.hidden/z.ts"
+   ]
+  },
+  {
+   "pattern": "src/*/.hidden/*.ts",
+   "found": [
+    "src/lib/.hidden/z.ts"
+   ]
+  },
+  {
+   "pattern": "**/.hidden/*.ts",
+   "found": [
+    "src/lib/.hidden/z.ts"
+   ]
+  },
+  {
+   "pattern": "**/.hidden/**",
+   "found": [
+    "src/lib/.hidden/z.ts"
+   ]
+  },
+  {
+   "pattern": ".git*/*",
+   "found": [
+    ".github/dependabot.yml"
+   ]
+  },
+  {
+   "pattern": ".git*/**",
+   "found": [
+    ".github/dependabot.yml",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  {
+   "pattern": ".github/.*",
+   "found": [
+    ".github/.keep"
+   ]
+  },
+  {
+   "pattern": "*/.dot.ts",
+   "found": [
+    "src/.dot.ts"
+   ]
+  },
+  {
+   "pattern": "**/src/**",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts",
+    "src/lib/deep/er/w.ts",
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "**/**/x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "**/lib/**/x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "**/a.ts",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "**/src/lib/x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "**/src/../a.ts",
+   "found": []
+  },
+  {
+   "pattern": "src/lib/../../a.ts",
+   "found": [
+    "src/lib/../../a.ts"
+   ]
+  },
+  {
+   "pattern": "src/**/../index.ts",
+   "found": []
+  },
+  {
+   "pattern": "*/../a.ts",
+   "found": [
+    "dist/../a.ts",
+    "docs/../a.ts",
+    "empty.ts/../a.ts",
+    "node_modules/../a.ts",
+    "odd/../a.ts",
+    "src/../a.ts",
+    "sub/../a.ts"
+   ]
+  },
+  {
+   "pattern": "src/*/.",
+   "found": []
+  },
+  {
+   "pattern": "./**/*.ts",
+   "found": [
+    "./a.ts",
+    "./b.ts",
+    "./odd/!n.ts",
+    "./odd/a,b.ts",
+    "./odd/c^d.ts",
+    "./odd/e-f.ts",
+    "./odd/g\\h.ts",
+    "./odd/w].ts",
+    "./odd/w}.ts",
+    "./src/a.test.ts",
+    "./src/index.ts",
+    "./src/lib/deep/er/w.ts",
+    "./src/lib/link/t.ts",
+    "./src/lib/q{1}.ts",
+    "./src/lib/x.ts",
+    "./sub/dist/n.ts",
+    "./sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "./*",
+   "found": [
+    "./a.ts",
+    "./b.ts",
+    "./한글.md"
+   ]
+  },
+  {
+   "pattern": "./",
+   "found": []
+  },
+  {
+   "pattern": ".",
+   "found": []
+  },
+  {
+   "pattern": "..",
+   "found": []
+  },
+  {
+   "pattern": "../*",
+   "found": []
+  },
+  {
+   "pattern": "../root/**/x.ts",
+   "found": [
+    "../root/src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/*/",
+   "found": []
+  },
+  {
+   "pattern": "{.env,a.ts}",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "{.*,a.ts}",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "\\.env",
+   "found": []
+  },
+  {
+   "pattern": "?env",
+   "found": []
+  },
+  {
+   "pattern": "[.]env",
+   "found": []
+  },
+  {
+   "pattern": "*.env",
+   "found": []
+  },
+  {
+   "pattern": "**/{lib,docs}/*",
+   "found": [
+    "docs/[x].md",
+    "docs/a b.md",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "**/l*/*.ts",
+   "found": [
+    "src/lib/link/t.ts",
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "sub/**",
+   "found": [
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "sub/dist/*.ts",
+   "found": [
+    "sub/dist/n.ts"
+   ]
+  },
+  {
+   "pattern": "sub/dist/n.ts",
+   "found": [
+    "sub/dist/n.ts"
+   ]
+  },
+  {
+   "pattern": "sub/*/n.ts",
+   "found": [
+    "sub/dist/n.ts",
+    "sub/keep/n.ts"
+   ]
+  },
+  {
+   "pattern": "node_modules/**/*.js",
+   "found": [
+    "node_modules/p/i.js"
+   ]
+  },
+  {
+   "pattern": "**/*/x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/deep/**/er/**/w.ts",
+   "found": [
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "**/er/**",
+   "found": [
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "**/w*",
+   "found": [
+    "odd/w].ts",
+    "odd/w}.ts",
+    "src/lib/deep/er/w.ts"
+   ]
+  },
+  {
+   "pattern": "src/***",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "a*.ts",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "*a*",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "\\a.ts",
+   "found": []
+  },
+  {
+   "pattern": "src/lib/link/*.ts",
+   "found": [
+    "src/lib/link/t.ts"
+   ]
+  },
+  {
+   "pattern": "**/link/*.ts",
+   "found": [
+    "src/lib/link/t.ts"
+   ]
+  },
+  {
+   "pattern": " a.ts",
+   "found": []
+  },
+  {
+   "pattern": "odd/w}.ts",
+   "found": [
+    "odd/w}.ts"
+   ]
+  },
+  {
+   "pattern": "odd/w].ts",
+   "found": [
+    "odd/w].ts"
+   ]
+  },
+  {
+   "pattern": "odd/!n.ts",
+   "found": [
+    "odd/!n.ts",
+    "odd/a,b.ts",
+    "odd/c^d.ts",
+    "odd/e-f.ts",
+    "odd/g\\h.ts",
+    "odd/w].ts",
+    "odd/w}.ts"
+   ]
+  },
+  {
+   "pattern": "odd/\\!n.ts",
+   "found": [
+    "odd/!n.ts"
+   ]
+  },
+  {
+   "pattern": "odd/a,b.ts",
+   "found": [
+    "odd/a,b.ts"
+   ]
+  },
+  {
+   "pattern": "odd/c^d.ts",
+   "found": [
+    "odd/c^d.ts"
+   ]
+  },
+  {
+   "pattern": "odd/e-f.ts",
+   "found": [
+    "odd/e-f.ts"
+   ]
+  },
+  {
+   "pattern": "odd/g\\h.ts",
+   "found": [
+    "odd/g\\h.ts"
+   ]
+  },
+  {
+   "pattern": "odd/g\\\\h.ts",
+   "found": []
+  },
+  {
+   "pattern": "odd/?].ts",
+   "found": [
+    "odd/w].ts"
+   ]
+  },
+  {
+   "pattern": "odd/?}.ts",
+   "found": [
+    "odd/w}.ts"
+   ]
+  },
+  {
+   "pattern": "**/src/in.ts",
+   "found": [
+    "src/in.ts"
+   ]
+  },
+  {
+   "pattern": "**/*/in.ts",
+   "found": [
+    "src/in.ts"
+   ]
+  },
+  {
+   "pattern": "**/s*/in.ts",
+   "found": [
+    "src/in.ts"
+   ]
+  },
+  {
+   "pattern": "*/lib/../index.ts",
+   "found": [
+    "src/lib/../index.ts"
+   ]
+  },
+  {
+   "pattern": "src/*/../in.ts",
+   "found": [
+    "src/lib/../in.ts"
+   ]
+  },
+  {
+   "pattern": "**/src/*.ts",
+   "found": [
+    "src/a.test.ts",
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "*/*/../in.ts",
+   "found": [
+    "src/lib/../in.ts"
+   ]
+  },
+  {
+   "pattern": "**/lib/../in.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/*/../a.ts",
+   "found": []
+  },
+  {
+   "pattern": "ROOT/src/lib",
+   "found": []
+  },
+  {
+   "pattern": "ROOT/src/lib/*.ts",
+   "found": [
+    "ROOT/src/lib/q{1}.ts",
+    "ROOT/src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "ROOT/s*/lib/x.ts",
+   "found": [
+    "ROOT/src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "**/lib/./x.ts",
+   "found": []
+  },
+  {
+   "pattern": "src/lib//*.ts",
+   "found": [
+    "src/lib/q{1}.ts",
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "src/**//x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "./src/./lib/*.ts",
+   "found": [
+    "./src/./lib/q{1}.ts",
+    "./src/./lib/x.ts"
+   ]
+  },
+  {
+   "pattern": ".//*.ts",
+   "found": [
+    "./a.ts",
+    "./b.ts"
+   ]
+  },
+  {
+   "pattern": "src/lib/.",
+   "found": []
+  },
+  {
+   "pattern": "src/lib/./*.ts",
+   "found": [
+    "src/lib/./q{1}.ts",
+    "src/lib/./x.ts"
+   ]
+  },
+  {
+   "pattern": "src/..",
+   "found": []
+  },
+  {
+   "pattern": "src/../*.ts",
+   "found": [
+    "src/../a.ts",
+    "src/../b.ts"
+   ]
+  },
+  {
+   "pattern": "src/../**/x.ts",
+   "found": [
+    "src/../src/lib/x.ts"
+   ]
+  },
+  {
+   "pattern": "a.ts/.",
+   "found": []
+  },
+  {
+   "pattern": "a.ts/../b.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/.github/*",
+   "found": [
+    ".github/dependabot.yml"
+   ]
+  },
+  {
+   "pattern": "**/.github/*.yml",
+   "found": [
+    ".github/dependabot.yml"
+   ]
+  },
+  {
+   "pattern": "!**/*.ts",
+   "found": []
+  },
+  {
+   "pattern": "!(a).ts",
+   "found": [
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "@(a|b).ts",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "+(a).ts",
+   "found": [
+    "a.ts"
+   ]
+  },
+  {
+   "pattern": "**/dist/*",
+   "found": [
+    "dist/o.js",
+    "sub/dist/n.ts"
+   ]
+  },
+  {
+   "pattern": "{a.ts,b.ts}",
+   "found": [
+    "a.ts",
+    "b.ts"
+   ]
+  },
+  {
+   "pattern": "{src}/index.ts",
+   "found": [
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "{**}/x.ts",
+   "found": []
+  },
+  {
+   "pattern": "**/{x,y}.*",
+   "found": [
+    "src/lib/x.ts",
+    "src/lib/y.js"
+   ]
+  },
+  {
+   "pattern": "[s]rc/index.ts",
+   "found": [
+    "src/index.ts"
+   ]
+  },
+  {
+   "pattern": "s?c/lib/x.ts",
+   "found": [
+    "src/lib/x.ts"
+   ]
+  }
+ ],
+ "names": [
+  "a.ts",
+  "ab.ts",
+  "abc",
+  "a",
+  "",
+  "b.tsx",
+  "한글.md",
+  ".env",
+  "a-b",
+  "a]b",
+  "[a]",
+  "{a}",
+  "a,b",
+  "!a",
+  "^a",
+  "x\\y",
+  "a*b",
+  "aaa",
+  "test.spec.ts",
+  "A.TS",
+  "é",
+  "😀.ts",
+  "a.b.c",
+  "a}",
+  "}",
+  "{a",
+  "{",
+  "]",
+  "[",
+  "a,",
+  ",",
+  "ac",
+  "bc",
+  "\\",
+  "a\\",
+  "!",
+  "-",
+  "b-",
+  "[a",
+  "[^]",
+  "[!",
+  "[a-",
+  "{a,b",
+  "a!",
+  "*",
+  "!a!",
+  "(a)",
+  "@(a",
+  "@a",
+  "aab",
+  "ab",
+  "a,b.ts",
+  "+a"
+ ],
+ "matches": [
+  {
+   "pattern": "*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "**",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "***",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "?",
+   "matched": [
+    "a",
+    "é",
+    "}",
+    "{",
+    "]",
+    "[",
+    ",",
+    "\\",
+    "!",
+    "-",
+    "*"
+   ]
+  },
+  {
+   "pattern": "??",
+   "matched": [
+    "!a",
+    "^a",
+    "a}",
+    "{a",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "[a",
+    "[!",
+    "a!",
+    "@a",
+    "ab",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*.ts",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "*.*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "test.spec.ts",
+    "A.TS",
+    "😀.ts",
+    "a.b.c",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "a*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "*a",
+   "matched": [
+    "a",
+    "!a",
+    "^a",
+    "aaa",
+    "{a",
+    "[a",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*a*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "{a",
+    "a,",
+    "ac",
+    "a\\",
+    "[a",
+    "[a-",
+    "{a,b",
+    "a!",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "a*b",
+   "matched": [
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aab",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "a?c",
+   "matched": [
+    "abc"
+   ]
+  },
+  {
+   "pattern": "a?",
+   "matched": [
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "*.t?",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "*.{ts,tsx}",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "b.tsx",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "{a,b}*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "{a,ab}",
+   "matched": [
+    "a",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "{ab,a}bc",
+   "matched": [
+    "abc"
+   ]
+  },
+  {
+   "pattern": "a{,b}c",
+   "matched": [
+    "abc",
+    "ac"
+   ]
+  },
+  {
+   "pattern": "a{b,}c",
+   "matched": [
+    "abc",
+    "ac"
+   ]
+  },
+  {
+   "pattern": "a{b,}",
+   "matched": [
+    "a",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "{a}",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "\\{a\\}",
+   "matched": [
+    "{a}"
+   ]
+  },
+  {
+   "pattern": "{a,{b,c}}",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "{a,b}{b,c}{c,d}",
+   "matched": [
+    "abc"
+   ]
+  },
+  {
+   "pattern": "[abc]",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "[a-c]*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "[!a]*",
+   "matched": [
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "[a]",
+    "{a}",
+    "!a",
+    "^a",
+    "x\\y",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    ",",
+    "bc",
+    "\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "[^a]*",
+   "matched": [
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "[a]",
+    "{a}",
+    "!a",
+    "^a",
+    "x\\y",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    ",",
+    "bc",
+    "\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "[]]",
+   "matched": [
+    "]"
+   ]
+  },
+  {
+   "pattern": "[]a]*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "]",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "[a-]*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "-",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "[-a]*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "-",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "a[]-]b",
+   "matched": [
+    "a-b",
+    "a]b"
+   ]
+  },
+  {
+   "pattern": "a[-b]b",
+   "matched": [
+    "a-b"
+   ]
+  },
+  {
+   "pattern": "[[]a[]]",
+   "matched": [
+    "[a]"
+   ]
+  },
+  {
+   "pattern": "[!]a]*",
+   "matched": [
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "[a]",
+    "{a}",
+    "!a",
+    "^a",
+    "x\\y",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "}",
+    "{a",
+    "{",
+    "[",
+    ",",
+    "bc",
+    "\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "!a",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "!!a",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "!*.ts",
+   "matched": [
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "A.TS",
+    "é",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "\\!a",
+   "matched": [
+    "!a"
+   ]
+  },
+  {
+   "pattern": "a!",
+   "matched": [
+    "a!"
+   ]
+  },
+  {
+   "pattern": "\\a",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "\\*",
+   "matched": [
+    "*"
+   ]
+  },
+  {
+   "pattern": "a\\*b",
+   "matched": [
+    "a*b"
+   ]
+  },
+  {
+   "pattern": "x\\\\y",
+   "matched": [
+    "x\\y"
+   ]
+  },
+  {
+   "pattern": "[\\^]a",
+   "matched": [
+    "^a"
+   ]
+  },
+  {
+   "pattern": "[^]",
+   "matched": [
+    "[^]"
+   ]
+  },
+  {
+   "pattern": "[",
+   "matched": [
+    "["
+   ]
+  },
+  {
+   "pattern": "]",
+   "matched": [
+    "]"
+   ]
+  },
+  {
+   "pattern": "a]b",
+   "matched": [
+    "a]b"
+   ]
+  },
+  {
+   "pattern": "{",
+   "matched": [
+    "{"
+   ]
+  },
+  {
+   "pattern": "}",
+   "matched": [
+    "}"
+   ]
+  },
+  {
+   "pattern": "{a",
+   "matched": [
+    "{a"
+   ]
+  },
+  {
+   "pattern": "a}",
+   "matched": [
+    "a}"
+   ]
+  },
+  {
+   "pattern": "{a,b",
+   "matched": [
+    "{a,b"
+   ]
+  },
+  {
+   "pattern": "a,b",
+   "matched": [
+    "a,b"
+   ]
+  },
+  {
+   "pattern": "{a\\,b}",
+   "matched": [
+    "a,b"
+   ]
+  },
+  {
+   "pattern": "{*.ts,*.md}",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "한글.md",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "*{.ts,.md}",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "한글.md",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "*.{t{s,sx},md}",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "b.tsx",
+    "한글.md",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "a**",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "**a",
+   "matched": [
+    "a",
+    "!a",
+    "^a",
+    "aaa",
+    "{a",
+    "[a",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*[a-z]",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "😀.ts",
+    "a.b.c",
+    "{a",
+    "ac",
+    "bc",
+    "[a",
+    "{a,b",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*[!a-z]",
+   "matched": [
+    "[a]",
+    "{a}",
+    "A.TS",
+    "é",
+    "a}",
+    "}",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[^]",
+    "[!",
+    "[a-",
+    "a!",
+    "*",
+    "!a!",
+    "(a)"
+   ]
+  },
+  {
+   "pattern": "[가-힣]*",
+   "matched": [
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "한?.md",
+   "matched": [
+    "한글.md"
+   ]
+  },
+  {
+   "pattern": "?.ts",
+   "matched": [
+    "a.ts",
+    "😀.ts"
+   ]
+  },
+  {
+   "pattern": "é",
+   "matched": [
+    "é"
+   ]
+  },
+  {
+   "pattern": "[é]",
+   "matched": [
+    "é"
+   ]
+  },
+  {
+   "pattern": "*.*.*",
+   "matched": [
+    "test.spec.ts",
+    "a.b.c"
+   ]
+  },
+  {
+   "pattern": "a.*.c",
+   "matched": [
+    "a.b.c"
+   ]
+  },
+  {
+   "pattern": "{a,b,c}{,.ts}",
+   "matched": [
+    "a.ts",
+    "a"
+   ]
+  },
+  {
+   "pattern": "*{a,b}*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "{a",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "[a",
+    "[a-",
+    "{a,b",
+    "a!",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "{}",
+   "matched": [
+    ""
+   ]
+  },
+  {
+   "pattern": "a{}",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "{,}",
+   "matched": [
+    ""
+   ]
+  },
+  {
+   "pattern": "{a,}b.tsx",
+   "matched": [
+    "b.tsx"
+   ]
+  },
+  {
+   "pattern": "[a",
+   "matched": [
+    "[a"
+   ]
+  },
+  {
+   "pattern": "[a-",
+   "matched": [
+    "[a-"
+   ]
+  },
+  {
+   "pattern": "[!",
+   "matched": [
+    "[!"
+   ]
+  },
+  {
+   "pattern": "a\\",
+   "matched": [
+    "a\\"
+   ]
+  },
+  {
+   "pattern": "*?",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "?*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*??",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "{a",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "**?",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "{?,??}",
+   "matched": [
+    "a",
+    "!a",
+    "^a",
+    "é",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[!",
+    "a!",
+    "*",
+    "@a",
+    "ab",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "{a*,b*}.ts",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "{a*,b*}.tsx",
+   "matched": [
+    "b.tsx"
+   ]
+  },
+  {
+   "pattern": "*,*",
+   "matched": [
+    "a,b",
+    "a,",
+    ",",
+    "{a,b",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "[a,b]",
+   "matched": [
+    "a",
+    ","
+   ]
+  },
+  {
+   "pattern": "[a-c]b[a-c]",
+   "matched": [
+    "abc"
+   ]
+  },
+  {
+   "pattern": "^a",
+   "matched": [
+    "^a"
+   ]
+  },
+  {
+   "pattern": "[\\]a]*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "]",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "!(a|b)",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "!(a)",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "!(a)*",
+   "matched": [
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "[a]",
+    "{a}",
+    "!a",
+    "^a",
+    "x\\y",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    ",",
+    "bc",
+    "\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "*(a)",
+   "matched": [
+    "a",
+    "",
+    "aaa"
+   ]
+  },
+  {
+   "pattern": "*(a|b)",
+   "matched": [
+    "a",
+    "",
+    "aaa",
+    "aab",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "?(a)b",
+   "matched": [
+    "ab"
+   ]
+  },
+  {
+   "pattern": "+(a|b)*",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "b.tsx",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "bc",
+    "a\\",
+    "b-",
+    "a!",
+    "aab",
+    "ab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "+(a)b",
+   "matched": [
+    "aab",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "@(a,b)",
+   "matched": [
+    "a,b"
+   ]
+  },
+  {
+   "pattern": "a!(b)",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "a-b",
+    "a]b",
+    "a,b",
+    "a*b",
+    "aaa",
+    "a.b.c",
+    "a}",
+    "a,",
+    "ac",
+    "a\\",
+    "a!",
+    "aab",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "@(a",
+   "matched": [
+    "@(a"
+   ]
+  },
+  {
+   "pattern": "@a",
+   "matched": [
+    "@a"
+   ]
+  },
+  {
+   "pattern": "*(a|b).ts",
+   "matched": [
+    "a.ts",
+    "ab.ts"
+   ]
+  },
+  {
+   "pattern": "{@(a),b}",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "?(a|b)-b",
+   "matched": [
+    "a-b"
+   ]
+  },
+  {
+   "pattern": "@(a|b)?(c)",
+   "matched": [
+    "a",
+    "ac",
+    "bc"
+   ]
+  },
+  {
+   "pattern": "+(a|b)",
+   "matched": [
+    "a",
+    "aaa",
+    "aab",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "(a)",
+   "matched": [
+    "(a)"
+   ]
+  },
+  {
+   "pattern": "\\@(a)",
+   "matched": []
+  },
+  {
+   "pattern": "@(*.ts|*.md)",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "한글.md",
+    "test.spec.ts",
+    "😀.ts",
+    "a,b.ts"
+   ]
+  },
+  {
+   "pattern": "!(*.ts|*.md)",
+   "matched": [
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "A.TS",
+    "é",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "@({a,b})",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "@()",
+   "matched": [
+    ""
+   ]
+  },
+  {
+   "pattern": "!(a",
+   "matched": []
+  },
+  {
+   "pattern": "@(a|@(b|ab))",
+   "matched": [
+    "a",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "*(*)",
+   "matched": [
+    "a.ts",
+    "ab.ts",
+    "abc",
+    "a",
+    "",
+    "b.tsx",
+    "한글.md",
+    ".env",
+    "a-b",
+    "a]b",
+    "[a]",
+    "{a}",
+    "a,b",
+    "!a",
+    "^a",
+    "x\\y",
+    "a*b",
+    "aaa",
+    "test.spec.ts",
+    "A.TS",
+    "é",
+    "😀.ts",
+    "a.b.c",
+    "a}",
+    "}",
+    "{a",
+    "{",
+    "]",
+    "[",
+    "a,",
+    ",",
+    "ac",
+    "bc",
+    "\\",
+    "a\\",
+    "!",
+    "-",
+    "b-",
+    "[a",
+    "[^]",
+    "[!",
+    "[a-",
+    "{a,b",
+    "a!",
+    "*",
+    "!a!",
+    "(a)",
+    "@(a",
+    "@a",
+    "aab",
+    "ab",
+    "a,b.ts",
+    "+a"
+   ]
+  },
+  {
+   "pattern": "[@](a)",
+   "matched": []
+  },
+  {
+   "pattern": "a+(a|b)",
+   "matched": [
+    "aaa",
+    "aab",
+    "ab"
+   ]
+  },
+  {
+   "pattern": "+a",
+   "matched": [
+    "+a"
+   ]
+  },
+  {
+   "pattern": "a@(!)",
+   "matched": [
+    "a!"
+   ]
+  },
+  {
+   "pattern": "!!(a)",
+   "matched": [
+    "a"
+   ]
+  },
+  {
+   "pattern": "[z-a]",
+   "matched": []
+  },
+  {
+   "pattern": "[a-\\]]",
+   "matched": []
+  },
+  {
+   "pattern": "{[,],a}",
+   "matched": [
+    "a",
+    ","
+   ]
+  },
+  {
+   "pattern": "{a}}",
+   "matched": [
+    "a}"
+   ]
+  },
+  {
+   "pattern": "{{a}",
+   "matched": [
+    "{a"
+   ]
+  },
+  {
+   "pattern": "{a,{b}",
+   "matched": [
+    "{a,b"
+   ]
+  }
+ ]
+}

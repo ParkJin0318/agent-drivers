@@ -1,0 +1,28 @@
+[package]
+name = "agent-drivers-local"
+description = "The local OpenAI-compatible driver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "agent_local"
+
+[dependencies]
+jskit = { workspace = true, features = ["rt"] }
+zodlite.workspace = true
+agent-protocol.workspace = true
+agent-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+futures.workspace = true
+tokio.workspace = true
+httpkit = { workspace = true, features = ["web"] }
+uuid.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+agent-session = { package = "agent-drivers-session", path = "../agent-session", features = ["testing"] }
+tempfile.workspace = true

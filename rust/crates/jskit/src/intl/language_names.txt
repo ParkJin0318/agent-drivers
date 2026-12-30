@@ -1,0 +1,915 @@
+aa	Afar
+ab	Abkhazian
+ae	Avestan
+af	Afrikaans
+ak	Akan
+am	አማርኛ
+an	Aragonese
+ar	العربية
+as	অসমীয়া
+av	Avaric
+ay	Aymara
+az	azərbaycan
+ba	башҡорт теле
+be	беларуская
+bg	български
+bh	Bhojpuri
+bi	Bislama
+bm	bamanakan
+bn	বাংলা
+bo	བོད་སྐད་
+br	brezhoneg
+bs	bosanski
+ca	català
+ce	нохчийн
+ch	Chamorro
+co	corsu
+cr	Cree
+cs	Čeština
+cu	Church Slavic
+cv	чӑваш
+cy	Cymraeg
+da	dansk
+de	Deutsch
+dv	ދިވެހިބަސް
+dz	རྫོང་ཁ་
+ee	eʋegbe
+el	Ελληνικά
+en	English
+eo	Esperanto
+es	Español
+et	eesti
+eu	euskara
+fa	فارسی
+ff	Pulaar
+fi	suomi
+fj	Fijian
+fo	føroyskt
+fr	français
+fy	Frysk
+ga	Gaeilge
+gd	Gàidhlig
+gl	galego
+gn	avañe’ẽ
+gu	ગુજરાતી
+gv	Gaelg
+ha	Hausa
+he	עברית
+hi	हिन्दी
+ho	Hiri Motu
+hr	Hrvatski
+ht	Kreyòl Ayisyen
+hu	magyar
+hy	հայերեն
+hz	Herero
+ia	interlingua
+id	Indonesia
+ie	Interlingue
+ig	Igbo
+ii	ꆈꌠꉙ
+ik	Inupiaq
+io	Ido
+is	íslenska
+it	Italiano
+iu	ᐃᓄᒃᑎᑐᑦ
+ja	日本語
+jv	Jawa
+ka	ქართული
+kg	Kongo
+ki	Gikuyu
+kj	Kuanyama
+kk	қазақ тілі
+kl	kalaallisut
+km	ខ្មែរ
+kn	ಕನ್ನಡ
+ko	한국어
+kr	Kanuri
+ks	کٲشُر
+ku	kurdî (kurmancî)
+kv	Komi
+kw	kernewek
+ky	кыргызча
+la	Latin
+lb	Lëtzebuergesch
+lg	Luganda
+li	Limburgish
+ln	lingála
+lo	ລາວ
+lt	lietuvių
+lu	Tshiluba
+lv	latviešu
+mg	Malagasy
+mh	Marshallese
+mi	Māori
+mk	македонски
+ml	മലയാളം
+mn	монгол
+mr	मराठी
+ms	Bahasa Melayu
+mt	Malti
+my	မြန်မာ
+na	Nauru
+nb	norsk bokmål
+nd	isiNdebele
+ne	नेपाली
+ng	Ndonga
+nl	Nederlands
+nn	norsk nynorsk
+no	norsk
+nv	Diné Bizaad
+ny	Nyanja
+oc	occitan
+oj	Ojibwa
+om	Oromoo
+or	ଓଡ଼ିଆ
+os	ирон
+pa	ਪੰਜਾਬੀ
+pi	Pali
+pl	polski
+ps	پښتو
+pt	Português
+qu	Runasimi
+rm	rumantsch
+rn	Ikirundi
+ro	română
+ru	Русский
+rw	Ikinyarwanda
+sa	संस्कृत भाषा
+sc	sardu
+sd	سنڌي
+se	davvisámegiella
+sg	Sängö
+sh	Serbo-Croatian
+si	සිංහල
+sk	Slovenčina
+sl	slovenščina
+sm	Gagana faʻa Sāmoa
+sn	chiShona
+so	Soomaali
+sq	shqip
+sr	српски
+ss	siSwati
+st	Sesotho
+su	Basa Sunda
+sv	Svenska
+sw	Kiswahili
+ta	தமிழ்
+te	తెలుగు
+tg	тоҷикӣ
+th	ไทย
+ti	ትግርኛ
+tk	Türkmen dili
+tl	Tagalog
+tn	Setswana
+to	lea fakatonga
+tr	Türkçe
+ts	Xitsonga
+tt	татар
+tw	Twi
+ty	Tahitian
+ug	ئۇيغۇرچە
+uk	Українська
+ur	اردو
+uz	o‘zbek
+ve	Tshivenḓa
+vi	Tiếng Việt
+vo	Volapük
+wa	walon
+wo	Wolof
+xh	IsiXhosa
+yi	ייִדיש
+yo	Èdè Yorùbá
+za	Vahcuengh
+zh	中文
+zu	isiZulu
+ace	Acehnese
+ach	Acoli
+ada	Adangme
+ady	Adyghe
+aeb	Tunisian Arabic
+afh	Afrihili
+agq	Aghem
+ain	アイヌ・イタㇰ
+ajt	Tunisian Arabic
+aju	Judeo-Arabic
+akk	Akkadian
+akz	Alabama
+alb	Albanian
+ale	Aleut
+aln	Gheg Albanian
+als	Albanian
+alt	Southern Altai
+ang	Old English
+ann	Obolo
+anp	Angika
+apw	Nṉee biyátiʼ
+arb	Arabic
+arc	Aramaic
+arm	Armenian
+arn	Mapudungun
+aro	Araona
+arp	Arapaho
+arq	Algerian Arabic
+ars	Arabic, Najdi
+arw	Arawak
+ary	Moroccan Arabic
+arz	Egyptian Arabic
+asa	Kipare
+ase	American Sign Language
+ast	asturianu
+atj	Atikamekw
+avk	Kotava
+awa	Awadhi
+ayr	Aymara
+azj	Azerbaijani
+bal	Baluchi
+ban	Balinese
+baq	Basque
+bar	Bavarian
+bas	Ɓàsàa
+bax	Bamun
+bbc	Batak Toba
+bbj	Ghomala
+bcc	Baluchi
+bcl	Bikol
+bej	Beja
+bem	Ichibemba
+ber	ⴰⵎⴰⵣⵉⵖ
+bew	Betawi
+bez	Hibena
+bfd	Bafut
+bfq	Badaga
+bgc	हरियाणवी
+bgn	Western Balochi
+bho	भोजपुरी
+bih	Bhojpuri
+bik	Bikol
+bin	Bini
+bjn	Banjar
+bkm	Kom
+bla	Siksiká
+blg	Iban
+blo	anii kagɩja
+blt	Tai Dam
+bpy	Bishnupriya
+bqi	Bakhtiari
+bra	Braj
+brh	Brahui
+brx	बरʼ
+bss	Akoose
+bua	Buriat
+bug	Buginese
+bum	Bulu
+bur	Burmese
+bxk	Luyia
+bxr	Buriat
+byn	ብሊን
+byv	Medumba
+cad	Caddo
+car	Carib
+cay	Cayuga
+cch	Atsam
+ccp	𑄌𑄋𑄴𑄟𑄳𑄦
+ceb	Cebuano
+cgg	Rukiga
+chb	Chibcha
+chg	Chagatai
+chi	Chinese
+chk	Chuukese
+chm	Mari
+chn	Chinook Jargon
+cho	Chahta
+chp	Chipewyan
+chr	ᏣᎳᎩ
+chy	Cheyenne
+cic	Chikashshanompaʼ
+ckb	کوردیی ناوەندی
+clc	Tsilhqot’in
+cld	Assyrian
+cmn	Chinese
+cnr	Montenegrin
+cop	Coptic
+cps	Capiznon
+crg	Michif
+crh	Crimean Tatar
+crj	Southern East Cree
+crk	Plains Cree
+crl	Northern East Cree
+crm	Moose Cree
+crr	Carolina Algonquian
+crs	Seselwa Creole French
+csb	Kashubian
+cst	Chochenyo
+csw	ᓀᐦᐃᓇᐍᐏᐣ
+cwd	Woods Cree
+cze	Czech
+dak	Dakota
+dar	Dargwa
+dav	Kitaita
+del	Delaware
+den	Slave
+dgo	Dogri
+dgr	Dogrib
+dhd	Marwari
+dik	Dinka
+din	Dinka
+diq	Zaza
+dje	Zarmaciine
+doi	डोगरी
+dsb	dolnoserbšćina
+dtp	Central Dusun
+dua	duálá
+dum	Middle Dutch
+dut	Dutch
+dyo	joola
+dyu	Dyula
+dzg	Dazaga
+ebu	Kĩembu
+efi	Efik
+egl	Emilian
+egy	Ancient Egyptian
+eka	Ekajuk
+ekk	Estonian
+elx	Elamite
+emk	Mandingo
+enm	Middle English
+esk	Inupiaq
+esu	Central Yupik
+ewo	ewondo
+ext	Extremaduran
+fan	Fang
+fat	Fanti
+fil	Filipino
+fit	Tornedalen Finnish
+fon	Fon
+frc	Cajun French
+fre	French
+frm	Middle French
+fro	Old French
+frp	Arpitan
+frr	Northern Frisian
+frs	Eastern Frisian
+fuc	Fula
+fur	furlan
+gaa	Gã
+gag	Gagauz
+gan	Gan Chinese
+gay	Gayo
+gaz	Oromo
+gba	Gbaya
+gbo	Grebo
+gbz	Zoroastrian Dari
+geo	Georgian
+ger	German
+gez	ግዕዝኛ
+gil	Gilbertese
+glk	Gilaki
+gmh	Middle High German
+gno	Gondi
+goh	Old High German
+gom	Konkani
+gon	Gondi
+gor	Gorontalo
+got	Gothic
+grb	Grebo
+grc	Ancient Greek
+gre	Greek
+gsw	Schwiizertüütsch
+guc	Wayuu
+gug	Guarani
+gur	Frafra
+guz	Ekegusii
+gwi	Gwichʼin
+gya	Gbaya
+hai	Haida
+hak	Hakka Chinese
+haw	ʻŌlelo Hawaiʻi
+hax	Southern Haida
+hch	Wixárika
+hdn	Northern Haida
+hea	Hmong
+hif	Fiji Hindi
+hil	Hiligaynon
+hit	Hittite
+hmn	𖬌𖬣𖬵
+hnj	Hmong Njua
+hsb	hornjoserbšćina
+hsn	Xiang Chinese
+hup	Hupa
+hur	Halkomelem
+iba	Iban
+ibb	Ibibio
+ice	Icelandic
+ike	Eastern Canadian Inuktitut
+ikt	Western Canadian Inuktitut
+ilo	Iloko
+inh	ГӀалгӀай мотт
+isc	Iskonawa
+izh	Ingrian
+jam	Jamaican Creole English
+jbo	la .lojban.
+jgo	Ndaꞌa
+jmc	Kimachame
+jpr	Judeo-Persian
+jrb	Judeo-Arabic
+jut	Jutish
+kaa	Kara-Kalpak
+kab	Taqbaylit
+kac	Kachin
+kaj	Kaje
+kam	Kikamba
+kaw	Kawi
+kbd	Kabardian
+kbl	Kanembu
+kcg	Katab
+kde	Chimakonde
+kea	kabuverdianu
+ken	Kenyang
+kfo	Koro
+kgp	Kanhgág
+kha	Khasi
+khk	Mongolian
+kho	Khotanese
+khq	Koyra ciini
+khw	Khowar
+kiu	Kirmanjki
+kkj	kakɔ
+kln	Kalenjin
+kmb	Kimbundu
+kmr	Kurdish
+knc	Kanuri
+kng	Kongo
+koi	Komi-Permyak
+kok	कोंकणी
+kos	Kosraean
+kpe	Kpɛlɛɛ
+kpv	Komi
+krc	Karachay-Balkar
+kri	Krio
+krj	Kinaray-a
+krl	Karelian
+kru	Kurukh
+ksb	Kishambaa
+ksf	rikpa
+ksh	Kölsch
+kum	Kumyk
+kut	Kutenai
+kwk	Kwakʼwala
+kxl	Kurukh
+kxv	kuvi
+lad	Ladino
+lag	Kɨlaangi
+lah	Western Panjabi
+lam	Lamba
+lez	Lezghian
+lfn	Lingua Franca Nova
+lij	ligure
+lil	Lillooet
+liv	Livonian
+lkt	Lakȟólʼiyapi
+lmo	Lombard
+lol	Mongo
+lou	Louisiana Creole
+loz	Lozi
+lrc	لۊری شومالی
+lsm	Saamia
+ltg	Latgalian
+lua	Luba-Lulua
+lui	Luiseno
+lun	Lunda
+luo	Dholuo
+lus	Mizo
+lut	dxʷləšucid · txʷəlšucid · xʷəlšucid
+luy	Luluhia
+lvs	Latvian
+lzh	Literary Chinese
+lzz	Laz
+mac	Macedonian
+mad	Madurese
+maf	Mafa
+mag	Magahi
+mai	मैथिली
+mak	Makasar
+man	Mandingo
+mao	Māori
+mas	Maa
+may	Malay
+mde	Maba
+mdf	Moksha
+mdh	Maguindanaon
+mdr	Mandar
+men	Mende
+mer	Kĩmĩrũ
+mfe	kreol morisien
+mga	Middle Irish
+mgh	Makua
+mgo	metaʼ
+mhr	Mari
+mic	Lʼnuiʼsuti
+mid	ࡌࡀࡍࡃࡀࡉࡀ
+min	Minangkabau
+mnc	Manchu
+mni	মৈতৈলোন্
+mnk	Mandingo
+moe	Innu-aimun
+moh	Kanienʼkéha
+mos	Mossi
+mrj	Western Mari
+mua	MUNDAŊ
+mul	Multiple languages
+mup	Rajasthani
+mus	Mvskoke
+mwl	Mirandese
+mwr	Marwari
+mwv	Mentawai
+mye	Myene
+myv	эрзянь кель
+mzn	مازرونی
+nan	Min Nan Chinese
+nap	Neapolitan
+naq	Khoekhoegowab
+nds	Neddersass’sch
+new	Newari
+nez	nimipuutímt
+nia	Nias
+niu	Niuean
+njo	Ao Naga
+nnh	Shwóŋò ngiembɔɔn
+nnp	𞋒𞋀𞋉𞋃𞋕
+nog	Nogai
+non	Old Norse
+nov	Novial
+npi	Nepali
+nqo	ߒߞߏ
+nso	Sesotho sa Leboa
+nus	Thok Nath
+nwc	Classical Newari
+nym	Nyamwezi
+nyn	Runyankore
+nyo	Nyoro
+nzi	Nzima
+ojb	Northwestern Ojibwa
+ojc	Central Ojibwa
+ojg	Eastern Ojibwa
+ojs	Oji-Cree
+ojw	Western Ojibwa
+oka	Nsyilxcən
+ory	Odia
+osa	𐓏𐓘𐓻𐓘𐓻𐓟
+ota	Ottoman Turkish
+otk	Old Turkish
+oui	Old Uighur
+pag	Pangasinan
+pal	Pahlavi
+pam	Pampanga
+pap	Papiamento
+pau	Palauan
+pbu	Pashto
+pcd	Picard
+pcm	Naijíriá Píjin
+pdc	Pennsylvania German
+pdt	Plautdietsch
+peo	Old Persian
+per	Persian
+pes	Persian
+pfl	Palatine German
+phn	Phoenician
+pis	Pijin
+plt	Malagasy
+pmk	Carolina Algonquian
+pms	Piedmontese
+pnb	Western Panjabi
+pnt	Pontic
+pon	Pohnpeian
+pqm	Wolastoqey
+prg	prūsiskan
+pro	Old Provençal
+prp	Gujarati
+prs	Dari
+quc	Kʼicheʼ
+qug	Chimborazo Highland Quichua
+quz	Quechua
+raj	राजस्थानी
+rap	Rapanui
+rar	Rarotongan
+rej	Baso Hejang
+rgn	Romagnol
+rhg	𐴌𐴗𐴥𐴝𐴙𐴚𐴒𐴙𐴝
+rif	Riffian
+rmy	Romany
+rof	Kihorombo
+rom	Romany
+rtm	Rotuman
+rue	Rusyn
+rug	Roviana
+rum	Romanian
+rup	Aromanian
+rwk	Kiruwa
+sad	Sandawe
+sah	саха тыла
+sam	Samaritan Aramaic
+saq	Kisampur
+sas	Sasak
+sat	ᱥᱟᱱᱛᱟᱲᱤ
+saz	Saurashtra
+sba	Ngambay
+sbp	Ishisangu
+scc	Serbian
+scn	sicilianu
+sco	Scots
+scr	Croatian
+sdc	Sassarese Sardinian
+sdh	Southern Kurdish
+see	Seneca
+seh	sena
+sei	Seri
+sel	Selkup
+ses	Koyraboro senni
+sga	Old Irish
+sgs	Samogitian
+shi	ⵜⴰⵛⵍⵃⵉⵜ
+shn	Shan
+shp	Shipibo-Konibo
+shu	Chadian Arabic
+sid	Sidamo
+sjd	Кӣллт са̄мь кӣлл
+sje	Bidumsámegiella
+sju	Ubmejesámiengiälla
+slh	Southern Lushootseed
+sli	Lower Silesian
+slo	Slovak
+sly	Selayar
+sma	South Sámi
+smd	Kimbundu
+smj	Lule Sami
+smn	anarâškielâ
+sms	Skolt Sami
+snb	Iban
+snk	Soninke
+sog	Sogdien
+spy	Kalenjin
+src	Sardinian
+srn	Sranan Tongo
+srr	Serer
+ssy	Saho
+stq	Saterland Frisian
+str	North Straits Salish
+suk	Sukuma
+sus	Susu
+sux	Sumerian
+swb	Comorian
+swc	Congo Swahili
+swh	Swahili
+syc	Classical Syriac
+syr	ܣܘܪܝܝܐ
+szl	ślōnski
+tce	Southern Tutchone
+tcy	Tulu
+tem	Timne
+teo	Kiteso
+ter	Tereno
+tet	Tetum
+tgx	Tagish
+tht	Tahltan
+tib	Tibetan
+tig	ትግረ
+tiv	Tiv
+tkl	Tokelau
+tkr	Tsakhur
+tlh	Klingon
+tli	Tlingit
+tly	Talysh
+tmh	Tamashek
+tog	Nyasa Tonga
+tok	toki pona
+tpi	Tok Pisin
+tru	Turoyo
+trv	patas Taroko
+trw	Torwali
+tsd	Tsakonian
+tsi	Tsimshian
+ttm	Northern Tutchone
+ttq	Tamashek
+ttt	Muslim Tat
+tum	Tumbuka
+tvl	Tuvalu
+twq	Tasawaq senni
+tyv	Tuvinian
+tzm	Tamaziɣt n laṭlaṣ
+udm	Udmurt
+uga	Ugaritic
+umb	Umbundu
+umu	Delaware
+und	Unknown language
+uzn	Uzbek
+vai	ꕙꔤ
+vec	veneto
+vep	Veps
+vls	West Flemish
+vmf	Main-Franconian
+vmw	emakhuwa
+vot	Votic
+vro	Võro
+vun	Kyivunjo
+wae	Walser
+wal	ወላይታቱ
+war	Waray
+was	Washo
+wbp	Warlpiri
+wel	Welsh
+wuu	Shanghainese
+xal	Kalmyk
+xmf	Mingrelian
+xnr	कांगड़ी
+xog	Olusoga
+xpe	Kpelle
+xsl	Slave
+yao	Yao
+yap	Yapese
+yav	nuasue
+ybb	Yemba
+ydd	Yiddish
+yrl	Nheẽgatu
+yue	廣東話
+zai	Zapotec
+zap	Zapotec
+zbl	Blissymbols
+zea	Zeelandic
+zen	Zenaga
+zgh	ⵜⴰⵎⴰⵣⵉⵖⵜ
+zsm	Malay
+zun	Zuni
+zxx	No linguistic content
+zyb	Zhuang
+zza	Zaza
+fa-IR	فارسی (ایران)
+en-NZ	English (New Zealand)
+af-ZA	Afrikaans (Suid-Afrika)
+bg-BG	български (България)
+en-HK	English (Hong Kong)
+fi-FI	suomi (Suomi)
+eu-ES	euskara (Espainia)
+nl-BE	Vlaams
+fr-BE	français (Belgique)
+sk-SK	Slovenčina (Slovensko)
+de-CH	Schweizer Hochdeutsch
+zh-HK	中文（香港）
+uk-UA	Українська (Україна)
+en-US	American English
+ca-IT	català (Itàlia)
+am-ET	አማርኛ (ኢትዮጵያ)
+ar-AE	العربية (الإمارات العربية المتحدة)
+sv-SE	Svenska (Sverige)
+ar-MA	العربية (المغرب)
+be-BY	беларуская (Беларусь)
+kk-KZ	қазақ тілі (Қазақстан)
+it-CH	Italiano (Svizzera)
+pt-BR	Português (Brasil)
+ko-KR	한국어(대한민국)
+it-IT	Italiano (Italia)
+zh-TW	中文（台灣）
+es-CR	Español (Costa Rica)
+sr-RS	српски (Србија)
+nb-NO	norsk bokmål (Norge)
+ar-JO	العربية (الأردن)
+ca-AD	català (Andorra)
+en-CA	Canadian English
+pt-PT	Português europeu
+hr-HR	Hrvatski (Hrvatska)
+cs-CZ	Čeština (Česko)
+fr-CH	français suisse
+he-IL	עברית (ישראל)
+fr-CA	français canadien
+hi-IN	हिन्दी (भारत)
+se-NO	davvisámegiella (Norga)
+sl-SI	slovenščina (Slovenija)
+ar-QA	العربية (قطر)
+en-IN	English (India)
+ro-RO	română (România)
+ja-JP	日本語（日本）
+zh-CN	中文（中国大陆）
+nl-NL	Nederlands (Nederland)
+se-FI	davvisámegiella (Suopma)
+hy-AM	հայերեն (Հայաստան)
+hu-HU	magyar (Magyarország)
+en-AU	Australian English
+ar-SA	العربية (المملكة العربية السعودية)
+en-GB	British English
+ga-IE	Gaeilge (Éire)
+et-EE	eesti (Eesti)
+es-MX	Español de México
+en-ZA	English (South Africa)
+en-SG	English (Singapore)
+en-PH	English (Philippines)
+lv-LV	latviešu (Latvija)
+es-AR	Español (Argentina)
+ca-FR	català (França)
+ca-ES	català (Espanya)
+sr-YU	српски (Србија)
+ru-RU	Русский (Россия)
+is-IS	íslenska (Ísland)
+ar-EG	العربية (مصر)
+mn-MN	монгол (Монгол)
+nn-NO	norsk nynorsk (Noreg)
+es-ES	Español de España
+el-GR	Ελληνικά (Ελλάδα)
+da-DK	dansk (Danmark)
+no-NO	norsk (Norge)
+en-IE	English (Ireland)
+pl-PL	polski (Polska)
+fr-FR	français (France)
+de-AT	Österreichisches Deutsch
+sv-FI	Svenska (Finland)
+fa-AF	دری
+de-DE	Deutsch (Deutschland)
+lt-LT	lietuvių (Lietuva)
+tr-TR	Türkçe (Türkiye)
+zh-Hans	简体中文
+zh-Hant	繁體中文
+zh-Hans-CN	简体中文（中国大陆）
+zh-Hant-TW	繁體中文（台灣）
+zh-Hant-HK	繁體中文（香港）
+zh-SG	中文（新加坡）
+zh-MO	中文（澳門）
+es-419	Español latinoamericano
+es-US	Español (EE. UU.)
+es-CO	Español (Colombia)
+es-CL	Español (Chile)
+es-PE	Español (Perú)
+sr-Latn	srpski (latinica)
+sr-Cyrl	српски (ћирилица)
+sr-Latn-RS	srpski (latinica, Srbija)
+sr-Cyrl-RS	српски (ћирилица, Србија)
+uz-Latn	o‘zbek (lotin)
+uz-Cyrl	ўзбекча (Кирил)
+uz-UZ	o‘zbek (Oʻzbekiston)
+az-Latn	azərbaycan (latın)
+az-AZ	azərbaycan (Azərbaycan)
+id-ID	Indonesia (Indonesia)
+vi-VN	Tiếng Việt (Việt Nam)
+th-TH	ไทย (ไทย)
+ms-MY	Bahasa Melayu (Malaysia)
+fil-PH	Filipino (Pilipinas)
+ur-PK	اردو (پاکستان)
+bn-BD	বাংলা (বাংলাদেশ)
+bn-IN	বাংলা (ভারত)
+ta-IN	தமிழ் (இந்தியா)
+te-IN	తెలుగు (భారతదేశం)
+ml-IN	മലയാളം (ഇന്ത്യ)
+kn-IN	ಕನ್ನಡ (ಭಾರತ)
+mr-IN	मराठी (भारत)
+gu-IN	ગુજરાતી (ભારત)
+pa-IN	ਪੰਜਾਬੀ (ਭਾਰਤ)
+ne-NP	नेपाली (नेपाल)
+si-LK	සිංහල (ශ්‍රී ලංකාව)
+km-KH	ខ្មែរ (កម្ពុជា)
+lo-LA	ລາວ (ລາວ)
+my-MM	မြန်မာ (မြန်မာ)
+ka-GE	ქართული (საქართველო)
+ky-KG	кыргызча (Кыргызстан)
+sw-KE	Kiswahili (Kenya)
+sw-TZ	Kiswahili (Tanzania)
+cy-GB	Cymraeg (DU)
+gl-ES	galego (España)
+sq-AL	shqip (Shqipëri)
+mk-MK	македонски (Северна Македонија)
+bs-BA	bosanski (Bosna i Hercegovina)
+ko-KP	한국어(조선민주주의인민공화국)
+en-001	English (world)
+en-150	English (Europe)
+ar-001	العربية الفصحى الحديثة
+ro-MD	română (Republica Moldova)
+ru-SU	Русский (Россия)
+en-UK	English (United Kingdom)
+en-Latn	English (Latin)
+en-Latn-US	American English (Latin)
+pt-TL	Português (Timor-Leste)
+pt-AO	Português (Angola)
+pt-MZ	Português (Moçambique)
+ar-YE	العربية (اليمن)
+ar-SY	العربية (سوريا)
+ar-IQ	العربية (العراق)
+fr-CD	français (Congo-Kinshasa)
+fr-MA	français (Maroc)
+fr-DZ	français (Algérie)
+fr-LU	français (Luxembourg)
+de-LU	Deutsch (Luxemburg)
+de-LI	Deutsch (Liechtenstein)
+de-IT	Deutsch (Italien)
+nl-SR	Nederlands (Suriname)
+uz-Latn-UZ	o‘zbek (lotin, Oʻzbekiston)
+uz-Cyrl-UZ	ўзбекча (Кирил, Ўзбекистон)
+ko-Kore	한국어(한국 문자)
+ko-Hang	한국어(한글)
+ko-Kore-KR	한국어(한국 문자, 대한민국)
+ko-Hang-KR	한국어(한글, 대한민국)
+zh-Hans-SG	简体中文（新加坡）
+zh-Hans-HK	简体中文（香港）
+zh-Hant-MO	繁體中文（澳門）
+cmn-Hans-CN	Chinese (Simplified, China mainland)
+cmn-Hant-TW	Chinese (Traditional, Taiwan)
+yue-Hant-HK	繁體廣東話（香港）
+yue-Hans-CN	简体粤语（中国大陆）
+yue-HK	廣東話（香港）
+yue-Hant	繁體廣東話
+yue-Hans	简体粤语

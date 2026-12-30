@@ -1,0 +1,855 @@
+{
+ "tools": [
+  {
+   "server": "mail",
+   "name": "send",
+   "fullName": "mcp__mail__send",
+   "description": "Send a mail message. 메일을 보낸다",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "mail",
+   "name": "search",
+   "fullName": "mcp__mail__search",
+   "description": "Search the mail box",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "slack",
+   "name": "send_message",
+   "fullName": "mcp__slack__send_message",
+   "description": "슬랙에 말을 보낸다 Send",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "slack",
+   "name": "search_channels",
+   "fullName": "mcp__slack__search_channels",
+   "description": "Find channels",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "cal",
+   "name": "create_event",
+   "fullName": "mcp__cal__create_event",
+   "description": "일정을 만든다. mail 초대를 보낸다",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": true
+  },
+  {
+   "server": "cal",
+   "name": "list",
+   "fullName": "mcp__cal__list",
+   "description": "길다 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 ",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "wiki",
+   "name": "Search",
+   "fullName": "mcp__wiki__Search",
+   "description": "위키를 찾는다",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "number",
+      "minimum": 0.5
+     }
+    },
+    "required": [
+     "n"
+    ]
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_0",
+   "fullName": "mcp__bulk__item_0",
+   "description": "Bulk item number 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_1",
+   "fullName": "mcp__bulk__item_1",
+   "description": "Bulk item number 1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_2",
+   "fullName": "mcp__bulk__item_2",
+   "description": "Bulk item number 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_3",
+   "fullName": "mcp__bulk__item_3",
+   "description": "Bulk item number 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_4",
+   "fullName": "mcp__bulk__item_4",
+   "description": "Bulk item number 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_5",
+   "fullName": "mcp__bulk__item_5",
+   "description": "Bulk item number 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_6",
+   "fullName": "mcp__bulk__item_6",
+   "description": "Bulk item number 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_7",
+   "fullName": "mcp__bulk__item_7",
+   "description": "Bulk item number 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_8",
+   "fullName": "mcp__bulk__item_8",
+   "description": "Bulk item number 8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_9",
+   "fullName": "mcp__bulk__item_9",
+   "description": "Bulk item number 9",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_10",
+   "fullName": "mcp__bulk__item_10",
+   "description": "Bulk item number 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_11",
+   "fullName": "mcp__bulk__item_11",
+   "description": "Bulk item number 11",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_12",
+   "fullName": "mcp__bulk__item_12",
+   "description": "Bulk item number 12",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_13",
+   "fullName": "mcp__bulk__item_13",
+   "description": "Bulk item number 13",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_14",
+   "fullName": "mcp__bulk__item_14",
+   "description": "Bulk item number 14",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_15",
+   "fullName": "mcp__bulk__item_15",
+   "description": "Bulk item number 15",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_16",
+   "fullName": "mcp__bulk__item_16",
+   "description": "Bulk item number 16",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_17",
+   "fullName": "mcp__bulk__item_17",
+   "description": "Bulk item number 17",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_18",
+   "fullName": "mcp__bulk__item_18",
+   "description": "Bulk item number 18",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_19",
+   "fullName": "mcp__bulk__item_19",
+   "description": "Bulk item number 19",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_20",
+   "fullName": "mcp__bulk__item_20",
+   "description": "Bulk item number 20",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_21",
+   "fullName": "mcp__bulk__item_21",
+   "description": "Bulk item number 21",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_22",
+   "fullName": "mcp__bulk__item_22",
+   "description": "Bulk item number 22",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  },
+  {
+   "server": "bulk",
+   "name": "item_23",
+   "fullName": "mcp__bulk__item_23",
+   "description": "Bulk item number 23",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   },
+   "alwaysLoad": false
+  }
+ ],
+ "chat": {
+  "type": "function",
+  "function": {
+   "name": "mcp__mail__send",
+   "description": "Send a mail message. 메일을 보낸다",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "searchTool": {
+  "type": "function",
+  "function": {
+   "name": "ToolSearch",
+   "description": "이름만 보이는 도구의 정의(설명과 인자 스키마)를 읽는다. 읽은 도구는 CallTool 로 부른다.\nquery 가 select:이름,이름 이면 그 도구들을, 아니면 낱말로 이름과 설명을 찾아 가장 맞는 것을 읽는다. +낱말 은 이름에 꼭 들어가야 한다.\n이름만 보이는 도구: mcp__mail__send, mcp__mail__search, mcp__slack__send_message, mcp__slack__search_channels, mcp__cal__create_event",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "select:mcp__서버__도구,… 또는 찾을 낱말"
+     },
+     "max_results": {
+      "type": "number",
+      "description": "낱말로 찾을 때 읽을 최대 개수(기본 5)"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ "callTool": {
+  "type": "function",
+  "function": {
+   "name": "CallTool",
+   "description": "ToolSearch 로 정의를 읽은 도구를 부른다. name 에 도구 이름, arguments 에 그 도구의 인자를 그대로 넣는다.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "부를 도구의 전체 이름(mcp__서버__도구)"
+     },
+     "arguments": {
+      "type": "object",
+      "description": "그 도구의 인자 스키마에 맞춘 오브젝트"
+     }
+    },
+    "required": [
+     "name",
+     "arguments"
+    ]
+   }
+  }
+ },
+ "searches": [
+  {
+   "input": {
+    "query": "select:mcp__mail__send"
+   },
+   "found": [
+    "mcp__mail__send"
+   ]
+  },
+  {
+   "input": {
+    "query": "select: send , list,, mcp__none"
+   },
+   "found": [
+    "mcp__mail__send",
+    "mcp__cal__list"
+   ]
+  },
+  {
+   "input": {
+    "query": "  select:search"
+   },
+   "found": [
+    "mcp__mail__search"
+   ]
+  },
+  {
+   "input": {
+    "query": "select:"
+   },
+   "found": []
+  },
+  {
+   "input": {
+    "query": "mail"
+   },
+   "found": [
+    "mcp__mail__send",
+    "mcp__mail__search",
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": "send mail"
+   },
+   "found": [
+    "mcp__mail__send",
+    "mcp__mail__search",
+    "mcp__slack__send_message",
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": "+slack send"
+   },
+   "found": [
+    "mcp__slack__send_message",
+    "mcp__slack__search_channels"
+   ]
+  },
+  {
+   "input": {
+    "query": "+slack"
+   },
+   "found": [
+    "mcp__slack__send_message",
+    "mcp__slack__search_channels"
+   ]
+  },
+  {
+   "input": {
+    "query": "+"
+   },
+   "found": []
+  },
+  {
+   "input": {
+    "query": "+ mail"
+   },
+   "found": [
+    "mcp__mail__send",
+    "mcp__mail__search",
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": ""
+   },
+   "found": []
+  },
+  {
+   "input": {},
+   "found": []
+  },
+  {
+   "input": {
+    "query": 3
+   },
+   "found": []
+  },
+  {
+   "input": {
+    "query": "SEARCH"
+   },
+   "found": [
+    "mcp__mail__search",
+    "mcp__slack__search_channels",
+    "mcp__wiki__Search"
+   ]
+  },
+  {
+   "input": {
+    "query": "보낸다"
+   },
+   "found": [
+    "mcp__mail__send",
+    "mcp__slack__send_message",
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": "일정 초대"
+   },
+   "found": [
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": "bulk"
+   },
+   "found": [
+    "mcp__bulk__item_0",
+    "mcp__bulk__item_1",
+    "mcp__bulk__item_2",
+    "mcp__bulk__item_3",
+    "mcp__bulk__item_4"
+   ]
+  },
+  {
+   "input": {
+    "query": "bulk",
+    "max_results": 40
+   },
+   "found": [
+    "mcp__bulk__item_0",
+    "mcp__bulk__item_1",
+    "mcp__bulk__item_2",
+    "mcp__bulk__item_3",
+    "mcp__bulk__item_4",
+    "mcp__bulk__item_5",
+    "mcp__bulk__item_6",
+    "mcp__bulk__item_7",
+    "mcp__bulk__item_8",
+    "mcp__bulk__item_9",
+    "mcp__bulk__item_10",
+    "mcp__bulk__item_11",
+    "mcp__bulk__item_12",
+    "mcp__bulk__item_13",
+    "mcp__bulk__item_14",
+    "mcp__bulk__item_15",
+    "mcp__bulk__item_16",
+    "mcp__bulk__item_17",
+    "mcp__bulk__item_18",
+    "mcp__bulk__item_19"
+   ]
+  },
+  {
+   "input": {
+    "query": "bulk",
+    "max_results": 0
+   },
+   "found": [
+    "mcp__bulk__item_0"
+   ]
+  },
+  {
+   "input": {
+    "query": "bulk",
+    "max_results": 2.9
+   },
+   "found": [
+    "mcp__bulk__item_0",
+    "mcp__bulk__item_1"
+   ]
+  },
+  {
+   "input": {
+    "query": "bulk",
+    "max_results": "3"
+   },
+   "found": [
+    "mcp__bulk__item_0",
+    "mcp__bulk__item_1",
+    "mcp__bulk__item_2",
+    "mcp__bulk__item_3",
+    "mcp__bulk__item_4"
+   ]
+  },
+  {
+   "input": {
+    "query": "item_1 bulk",
+    "max_results": 3
+   },
+   "found": [
+    "mcp__bulk__item_1",
+    "mcp__bulk__item_10",
+    "mcp__bulk__item_11"
+   ]
+  },
+  {
+   "input": {
+    "query": "++mail"
+   },
+   "found": []
+  },
+  {
+   "input": {
+    "query": "nothing at all"
+   },
+   "found": [
+    "mcp__cal__create_event"
+   ]
+  },
+  {
+   "input": {
+    "query": "+mail +send"
+   },
+   "found": [
+    "mcp__mail__send"
+   ]
+  },
+  {
+   "input": {
+    "query": "search channels"
+   },
+   "found": [
+    "mcp__slack__search_channels",
+    "mcp__mail__search",
+    "mcp__wiki__Search"
+   ]
+  },
+  {
+   "input": {
+    "query": "item 1"
+   },
+   "found": [
+    "mcp__bulk__item_1",
+    "mcp__bulk__item_10",
+    "mcp__bulk__item_11",
+    "mcp__bulk__item_12",
+    "mcp__bulk__item_13"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "count": 0,
+   "text": "맞는 도구가 없습니다. 이름 목록은 ToolSearch 설명에 있습니다. select:정확한이름 으로 다시 찾습니다."
+  },
+  {
+   "count": 1,
+   "text": "도구 1개의 정의입니다. CallTool 의 name 에 도구 이름을, arguments 에 인자를 넣어 부릅니다.\n\n## mcp__mail__send\nSend a mail message. 메일을 보낸다\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}"
+  },
+  {
+   "count": 3,
+   "text": "도구 3개의 정의입니다. CallTool 의 name 에 도구 이름을, arguments 에 인자를 넣어 부릅니다.\n\n## mcp__mail__send\nSend a mail message. 메일을 보낸다\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__mail__search\nSearch the mail box\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__slack__send_message\n슬랙에 말을 보낸다 Send\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}"
+  },
+  {
+   "count": 7,
+   "text": "도구 7개의 정의입니다. CallTool 의 name 에 도구 이름을, arguments 에 인자를 넣어 부릅니다.\n\n## mcp__mail__send\nSend a mail message. 메일을 보낸다\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__mail__search\nSearch the mail box\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__slack__send_message\n슬랙에 말을 보낸다 Send\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__slack__search_channels\nFind channels\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__cal__create_event\n일정을 만든다. mail 초대를 보낸다\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__cal__list\n길다 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나다라 가나…\n인자 스키마: {\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}\n\n## mcp__wiki__Search\n위키를 찾는다\n인자 스키마: {\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"number\",\"minimum\":0.5}},\"required\":[\"n\"]}"
+  }
+ ],
+ "defers": [
+  {
+   "count": 0,
+   "size": 4096,
+   "defer": false
+  },
+  {
+   "count": 4,
+   "size": 1000,
+   "defer": true
+  },
+  {
+   "count": 4,
+   "size": 1400,
+   "defer": true
+  },
+  {
+   "count": 4,
+   "size": 1600,
+   "defer": true
+  },
+  {
+   "count": 4,
+   "size": 1800,
+   "defer": true
+  },
+  {
+   "count": 4,
+   "size": 100000,
+   "defer": false
+  },
+  {
+   "count": 31,
+   "size": 32768,
+   "defer": true
+  },
+  {
+   "count": 31,
+   "size": 60000,
+   "defer": false
+  }
+ ],
+ "pinnedOnly": false
+}

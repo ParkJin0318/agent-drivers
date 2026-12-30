@@ -1,0 +1,17 @@
+[package]
+name = "agent-drivers-zodlite"
+description = "Schemas in the manner of zod: combinators, issues with zod's wording, JSON Schema output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "zodlite"
+
+[dependencies]
+jskit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+url.workspace = true
